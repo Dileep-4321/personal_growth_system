@@ -1,13 +1,15 @@
 import sqlite3
 import os
+import os
 
 import pandas as pd
 import joblib
 
 from sklearn.linear_model import LinearRegression, Ridge
 from sklearn.ensemble import RandomForestRegressor
-
 from sklearn.model_selection import KFold, cross_val_score
+
+from database.database import get_db_connection
 
 
 # ==========================================
@@ -19,14 +21,6 @@ BASE_DIR = os.path.dirname(
         os.path.abspath(__file__)
     )
 )
-
-
-DATABASE_PATH = os.path.join(
-    BASE_DIR,
-    "database",
-    "app.db"
-)
-
 
 MODEL_PATH = os.path.join(
     BASE_DIR,
@@ -63,47 +57,32 @@ TARGET_COLUMN = "study_hours"
 
 def load_ml_data():
 
-    connection = sqlite3.connect(
-        DATABASE_PATH
-    )
-
+    connection = get_db_connection()
 
     query = """
-
         SELECT
-
             sleep_hours,
-
             exercise_minutes,
-
             screen_time_hours,
-
             mood,
-
             energy,
-
             study_hours
-
         FROM daily_activities
-
         ORDER BY date ASC
-
     """
 
+    try:
 
-    dataframe = pd.read_sql_query(
+        dataframe = pd.read_sql_query(
+            query,
+            connection
+        )
 
-        query,
+        return dataframe
 
-        connection
+    finally:
 
-    )
-
-
-    connection.close()
-
-
-    return dataframe
+        connection.close()
 
 
 # ==========================================
@@ -114,41 +93,27 @@ def prepare_ml_dataset():
 
     dataframe = load_ml_data()
 
-
     if dataframe.empty:
 
         return None, None
-
 
     dataframe = dataframe.dropna(
-
         subset=FEATURE_COLUMNS + [
-
             TARGET_COLUMN
-
         ]
-
     )
-
 
     if dataframe.empty:
 
         return None, None
 
-
     X = dataframe[
-
         FEATURE_COLUMNS
-
     ]
-
 
     y = dataframe[
-
         TARGET_COLUMN
-
     ]
-
 
     return X, y
 
@@ -171,17 +136,12 @@ def create_models():
 
         "Random Forest":
             RandomForestRegressor(
-
                 n_estimators=100,
-
                 random_state=42,
-
                 max_depth=4
-
             )
 
     }
-
 
     return models
 
@@ -193,7 +153,6 @@ def create_models():
 def compare_models():
 
     X, y = prepare_ml_dataset()
-
 
     if X is None:
 
@@ -226,27 +185,17 @@ def compare_models():
     # ======================================
 
     folds = min(
-
         5,
-
         len(X)
-
     )
-
 
     kfold = KFold(
-
         n_splits=folds,
-
         shuffle=True,
-
         random_state=42
-
     )
 
-
     models = create_models()
-
 
     results = {}
 
@@ -256,7 +205,6 @@ def compare_models():
     # ======================================
 
     for name, model in models.items():
-
 
         # ----------------------------------
         # MAE
@@ -275,7 +223,6 @@ def compare_models():
             scoring="neg_mean_absolute_error"
 
         )
-
 
         mae = -mae_scores.mean()
 
@@ -298,26 +245,19 @@ def compare_models():
 
         )
 
-
         r2 = r2_scores.mean()
 
 
         results[name] = {
 
             "mae": round(
-
                 float(mae),
-
                 2
-
             ),
 
             "r2": round(
-
                 float(r2),
-
                 2
-
             )
 
         }
@@ -338,9 +278,7 @@ def compare_models():
 
 
     best_model = models[
-
         best_model_name
-
     ]
 
 
@@ -349,11 +287,8 @@ def compare_models():
     # ======================================
 
     best_model.fit(
-
         X,
-
         y
-
     )
 
 
@@ -362,13 +297,14 @@ def compare_models():
     # ======================================
 
     joblib.dump(
-
         best_model,
-
         MODEL_PATH
-
     )
 
+
+    # ======================================
+    # RETURN RESULTS
+    # ======================================
 
     return {
 
@@ -395,7 +331,6 @@ def train_model():
 
     comparison = compare_models()
 
-
     if not comparison.get(
         "success",
         False
@@ -405,20 +340,14 @@ def train_model():
 
 
     best_model_name = comparison[
-
         "best_model"
-
     ]
 
 
     best_result = comparison[
-
         "results"
-
     ][
-
         best_model_name
-
     ]
 
 
@@ -468,11 +397,8 @@ def predict_study_hours(
 
 ):
 
-
     if not os.path.exists(
-
         MODEL_PATH
-
     ):
 
         return None
@@ -481,9 +407,7 @@ def predict_study_hours(
     try:
 
         model = joblib.load(
-
             MODEL_PATH
-
         )
 
     except Exception:
@@ -512,17 +436,19 @@ def predict_study_hours(
     )
 
 
-    prediction = model.predict(
+    try:
 
-        input_data
+        prediction = model.predict(
+            input_data
+        )
 
-    )
+    except Exception:
+
+        return None
 
 
     predicted_hours = float(
-
         prediction[0]
-
     )
 
 
@@ -531,29 +457,19 @@ def predict_study_hours(
     # ======================================
 
     predicted_hours = max(
-
         0,
-
         predicted_hours
-
     )
 
-
     predicted_hours = min(
-
         24,
-
         predicted_hours
-
     )
 
 
     return round(
-
         predicted_hours,
-
         2
-
     )
 
 
@@ -562,11 +478,8 @@ def predict_study_hours(
 # ==========================================
 
 def predict_from_latest_activity(
-
     activities
-
 ):
-
 
     if not activities:
 
@@ -581,46 +494,32 @@ def predict_from_latest_activity(
         return predict_study_hours(
 
             float(
-
                 latest["sleep_hours"]
-
             ),
 
             float(
-
                 latest["exercise_minutes"]
-
             ),
 
             float(
-
                 latest["screen_time_hours"]
-
             ),
 
             float(
-
                 latest["mood"]
-
             ),
 
             float(
-
                 latest["energy"]
-
             )
 
         )
 
 
     except (
-
         KeyError,
-
         TypeError,
-
         ValueError
-
     ):
 
         return None
@@ -636,11 +535,8 @@ def get_model_performance():
 
 
     if not comparison.get(
-
         "success",
-
         False
-
     ):
 
         return {
@@ -648,13 +544,9 @@ def get_model_performance():
             "trained": False,
 
             "records":
-
                 comparison.get(
-
                     "records",
-
                     0
-
                 ),
 
             "folds": 0,
@@ -671,20 +563,14 @@ def get_model_performance():
 
 
     best_model_name = comparison[
-
         "best_model"
-
     ]
 
 
     best_result = comparison[
-
         "results"
-
     ][
-
         best_model_name
-
     ]
 
 
@@ -693,27 +579,21 @@ def get_model_performance():
         "trained": True,
 
         "records":
-
             comparison["records"],
 
         "folds":
-
             comparison["folds"],
 
         "mae":
-
             best_result["mae"],
 
         "r2":
-
             best_result["r2"],
 
         "model":
-
             best_model_name,
 
         "all_models":
-
             comparison["results"]
 
     }
