@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Personal Growth Coach</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <div class="navbar-inner">
+
+            <a href="/" class="brand">
+
+                <span class="brand-icon">
+                    🌱
+                </span>
+
+                Personal Growth
+
+            </a>
+
+            <div class="nav-links">
+
+                <a href="/dashboard">
+                    Dashboard
+                </a>
+
+                <a href="/daily-checkin">
+                    Check-in
+                </a>
+
+                <a href="/records">
+                    Records
+                </a>
+
+                <a href="/goals">
+                    Goals
+                </a>
+
+                <a href="/prediction-history">
+                    ML History
+                </a>
+
+                <a href="/coach">
+                    Coach
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <main class="container">
+
+        <!-- HEADER -->
+
+        <div class="page-header">
+
+            <h1>
+                🤖 Personal Growth Coach
+            </h1>
+
+            <p>
+                Personalized guidance based on your
+                habits, goals and recent performance.
+            </p>
+
+        </div>
+
+
+        <!-- STREAK -->
+
+        <section class="section">
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon">
+                            🔥
+                        </div>
+
+                    </div>
+
+                    <div class="stat-value">
+                        {{ current_streak }}
+                    </div>
+
+                    <div class="stat-label">
+                        Current Streak
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon">
+                            🏆
+                        </div>
+
+                    </div>
+
+                    <div class="stat-value">
+                        {{ best_streak }}
+                    </div>
+
+                    <div class="stat-label">
+                        Best Streak
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon">
+                            📅
+                        </div>
+
+                    </div>
+
+                    <div class="stat-value">
+                        {{ check_in_days }}
+                    </div>
+
+                    <div class="stat-label">
+                        Check-in Days
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon">
+                            🎯
+                        </div>
+
+                    </div>
+
+                    <div class="stat-value">
+                        {{ goal_summary.achievement_score }}%
+                    </div>
+
+                    <div class="stat-label">
+                        Goal Achievement
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TODAY'S PRIORITY -->
+
+        <section class="section">
+
+            <div class="coach-card priority-card">
+
+                <div class="coach-header">
+
+                    <div class="coach-icon">
+                        🎯
+                    </div>
+
+                    <div>
+
+                        <h2 class="coach-title">
+                            Today's Priority
+                        </h2>
+
+                        <div class="priority-level">
+                            Personalized Focus
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="coach-text">
+
+                    {{ coach_priority }}
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACTION -->
+
+        <section class="section">
+
+            <div class="coach-card">
+
+                <div class="coach-header">
+
+                    <div class="coach-icon">
+                        ⚡
+                    </div>
+
+                    <div>
+
+                        <h2 class="coach-title">
+                            Today's Action
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="coach-text">
+
+                    {{ coach_action }}
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COACH SUMMARY -->
+
+        <section class="section">
+
+            <div class="coach-card">
+
+                <div class="coach-header">
+
+                    <div class="coach-icon">
+                        🧠
+                    </div>
+
+                    <div>
+
+                        <h2 class="coach-title">
+                            Coach Analysis
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="coach-text">
+
+                    {{ coach_summary }}
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ML PREDICTION -->
+
+        <section class="section">
+
+            <div class="two-column">
+
+                <div class="card prediction-card">
+
+                    <h2>
+                        🧠 Study Prediction
+                    </h2>
+
+
+                    {% if predicted_study_hours is not none %}
+
+                        <div class="prediction-value">
+
+                            {{
+                                "%.2f"|format(
+                                    predicted_study_hours
+                                )
+                            }}
+
+                        </div>
+
+                        <div class="prediction-unit">
+
+                            predicted study hours
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="empty-state">
+
+                            More activity data is
+                            required for prediction.
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- GOAL SUMMARY -->
+
+                <div class="card">
+
+                    <h2>
+                        🎯 Goal Overview
+                    </h2>
+
+
+                    <div class="insight">
+
+                        <div class="insight-title">
+                            Overall Achievement
+                        </div>
+
+                        <div class="insight-text">
+
+                            {{ goal_summary.achievement_score }}%
+
+                            ·
+
+                            {{ goal_summary.score_status }}
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="insight">
+
+                        <div class="insight-title">
+                            Average Progress
+                        </div>
+
+                        <div class="insight-text">
+
+                            {{ goal_summary.average_progress }}%
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="insight">
+
+                        <div class="insight-title">
+                            Goals On Track
+                        </div>
+
+                        <div class="insight-text">
+
+                            {{ goal_summary.on_track }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- GOALS -->
+
+        <section class="section">
+
+            <div class="section-title">
+
+                <h2>
+                    🎯 Your Goals
+                </h2>
+
+                <a
+                    href="/goals"
+                    class="btn btn-secondary"
+                >
+                    Manage Goals
+                </a>
+
+            </div>
+
+
+            {% if goals %}
+
+                <div class="goal-grid">
+
+                    {% for goal in goals %}
+
+                        <div class="goal-card">
+
+                            <div class="goal-header">
+
+                                <div class="goal-name">
+
+                                    {{ goal.status_icon }}
+
+                                    {{ goal.goal_type|capitalize }}
+
+                                </div>
+
+                                <div class="goal-status">
+
+                                    {{ goal.status }}
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="goal-progress">
+
+                                {{ goal.progress }}%
+
+                            </div>
+
+
+                            <div class="progress-bar">
+
+                                <div
+                                    class="progress"
+                                    style="
+                                        width:
+                                        {{ goal.progress }}%;
+                                    "
+                                ></div>
+
+                            </div>
+
+
+                            <div class="goal-meta">
+
+                                <span>
+
+                                    Current:
+                                    {{ goal.current_value }}
+
+                                </span>
+
+                                <span>
+
+                                    Target:
+                                    {{ goal.target_value }}
+
+                                </span>
+
+                            </div>
+
+
+                            <div class="goal-recommendation">
+
+                                {{ goal.recommendation }}
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="card empty-state">
+
+                    <div class="empty-icon">
+                        🎯
+                    </div>
+
+                    <h3>
+                        No goals created yet
+                    </h3>
+
+                    <p>
+                        Create a goal to receive
+                        personalized coaching.
+                    </p>
+
+                    <a
+                        href="/goals"
+                        class="btn btn-primary"
+                    >
+                        Create Goal
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- GENERAL INSIGHTS -->
+
+        <section class="section">
+
+            <div class="section-title">
+
+                <h2>
+                    💡 Personal Insights
+                </h2>
+
+            </div>
+
+
+            <div class="two-column">
+
+
+                <div class="card">
+
+                    <div class="insight">
+
+                        <div class="insight-title">
+                            🌟 Positive Insight
+                        </div>
+
+                        <div class="insight-text">
+
+                            {{ positive_insight }}
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="insight">
+
+                        <div class="insight-title">
+                            ⚠️ Warning
+                        </div>
+
+                        <div class="insight-text">
+
+                            {{ warning_insight }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="insight">
+
+                        <div class="insight-title">
+                            💡 Recommendation
+                        </div>
+
+                        <div class="insight-text">
+
+                            {{ recommendation }}
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="insight">
+
+                        <div class="insight-title">
+                            🎯 Daily Focus
+                        </div>
+
+                        <div class="insight-text">
+
+                            {{ daily_focus }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <section class="section">
+
+            <div class="card">
+
+                <div class="section-title">
+
+                    <h2>
+                        ⚡ Quick Actions
+                    </h2>
+
+                </div>
+
+
+                <div class="nav-links">
+
+                    <a
+                        href="/daily-checkin"
+                        class="btn btn-primary"
+                    >
+                        ➕ Check-in
+                    </a>
+
+
+                    <a
+                        href="/dashboard"
+                        class="btn btn-secondary"
+                    >
+                        📊 Dashboard
+                    </a>
+
+
+                    <a
+                        href="/goals"
+                        class="btn btn-secondary"
+                    >
+                        🎯 Goals
+                    </a>
+
+
+                    <a
+                        href="/records"
+                        class="btn btn-secondary"
+                    >
+                        📋 Records
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <footer class="footer">
+
+        Personal Growth System
+
+        <br>
+
+        Your data. Your habits. Your growth. 🌱
+
+    </footer>
+
+
+</div>
+
+</body>
+
+</html>

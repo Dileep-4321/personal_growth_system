@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Prediction History | Personal Growth</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+<div class="page">
+
+    <nav class="navbar">
+
+        <div class="navbar-inner">
+
+            <a href="/" class="brand">
+                <span class="brand-icon">🌱</span>
+                Personal Growth
+            </a>
+
+            <div class="nav-links">
+
+                <a href="/dashboard">Dashboard</a>
+                <a href="/daily-checkin">Check-in</a>
+                <a href="/records">Records</a>
+                <a href="/goals">Goals</a>
+                <a href="/prediction-history">ML History</a>
+                <a href="/coach">Coach</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <main class="container">
+
+
+        <div class="page-header">
+
+            <h1>
+                🧠 Prediction History
+            </h1>
+
+            <p>
+                Review your machine-learning study
+                predictions and actual results.
+            </p>
+
+        </div>
+
+
+        {% if predictions %}
+
+
+        <section class="section">
+
+            <div class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon">
+                            🧠
+                        </div>
+                    </div>
+
+                    <div class="stat-value">
+                        {{ predictions|length }}
+                    </div>
+
+                    <div class="stat-label">
+                        Predictions
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon">
+                            📚
+                        </div>
+                    </div>
+
+                    <div class="stat-value">
+
+                        {{
+                            "%.2f"|format(
+                                (
+                                    predictions
+                                    |map(attribute='predicted_study_hours')
+                                    |map('float')
+                                    |sum
+                                )
+                                /
+                                predictions|length
+                            )
+                        }}
+
+                    </div>
+
+                    <div class="stat-label">
+                        Average Prediction
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon">
+                            🎯
+                        </div>
+                    </div>
+
+                    <div class="stat-value">
+
+                        {{
+                            "%.2f"|format(
+                                (
+                                    predictions
+                                    |map(attribute='prediction_error')
+                                    |map('float')
+                                    |sum
+                                )
+                                /
+                                predictions|length
+                            )
+                        }}
+
+                    </div>
+
+                    <div class="stat-label">
+                        Average Error
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon">
+                            🤖
+                        </div>
+                    </div>
+
+                    <div class="stat-value">
+
+                        {{ predictions[0].model_name }}
+
+                    </div>
+
+                    <div class="stat-label">
+                        Current Model
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <section class="section">
+
+            <div class="section-title">
+
+                <h2>
+                    📊 Prediction Records
+                </h2>
+
+                <a
+                    href="/dashboard"
+                    class="btn btn-primary"
+                >
+                    📊 Dashboard
+                </a>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                🤖 Model
+                            </th>
+
+                            <th>
+                                🧠 Predicted
+                            </th>
+
+                            <th>
+                                📚 Actual
+                            </th>
+
+                            <th>
+                                🎯 Error
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                    {% for prediction in predictions %}
+
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    {{ prediction.prediction_date }}
+                                </strong>
+                            </td>
+
+                            <td>
+                                {{ prediction.model_name }}
+                            </td>
+
+                            <td>
+
+                                {{
+                                    "%.2f"|format(
+                                        prediction.predicted_study_hours
+                                        |float
+                                    )
+                                }}
+
+                                hrs
+
+                            </td>
+
+                            <td>
+
+                                {{
+                                    "%.2f"|format(
+                                        prediction.actual_study_hours
+                                        |float
+                                    )
+                                }}
+
+                                hrs
+
+                            </td>
+
+                            <td>
+
+                                {{
+                                    "%.2f"|format(
+                                        prediction.prediction_error
+                                        |float
+                                    )
+                                }}
+
+                                hrs
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        {% else %}
+
+
+        <section class="section">
+
+            <div class="card empty-state">
+
+                <div class="empty-icon">
+                    🧠
+                </div>
+
+                <h3>
+                    No Predictions Yet
+                </h3>
+
+                <p>
+                    Complete daily check-ins and
+                    the ML system will generate
+                    study-hour predictions.
+                </p>
+
+                <br>
+
+                <a
+                    href="/daily-checkin"
+                    class="btn btn-primary"
+                >
+                    ➕ Complete Check-in
+                </a>
+
+            </div>
+
+        </section>
+
+
+        {% endif %}
+
+
+        <section class="section">
+
+            <div class="card">
+
+                <div class="section-title">
+
+                    <h2>
+                        ℹ️ About the Prediction
+                    </h2>
+
+                </div>
+
+                <div class="insight">
+
+                    <div class="insight-title">
+                        🧠 What does this mean?
+                    </div>
+
+                    <div class="insight-text">
+
+                        The system uses your tracked
+                        lifestyle information to estimate
+                        your expected study hours.
+
+                    </div>
+
+                </div>
+
+
+                <div class="insight">
+
+                    <div class="insight-title">
+                        🎯 Prediction Error
+                    </div>
+
+                    <div class="insight-text">
+
+                        This represents the difference
+                        between the predicted study hours
+                        and the actual study hours recorded.
+
+                    </div>
+
+                </div>
+
+
+                <div class="insight">
+
+                    <div class="insight-title">
+                        📈 More Data
+                    </div>
+
+                    <div class="insight-text">
+
+                        Continue completing daily
+                        check-ins. More historical data
+                        can make model evaluation more
+                        meaningful.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="section">
+
+            <div class="card">
+
+                <div class="section-title">
+
+                    <h2>
+                        ⚡ Quick Actions
+                    </h2>
+
+                </div>
+
+                <div class="nav-links">
+
+                    <a
+                        href="/dashboard"
+                        class="btn btn-primary"
+                    >
+                        📊 Dashboard
+                    </a>
+
+                    <a
+                        href="/daily-checkin"
+                        class="btn btn-secondary"
+                    >
+                        ➕ Check-in
+                    </a>
+
+                    <a
+                        href="/goals"
+                        class="btn btn-secondary"
+                    >
+                        🎯 Goals
+                    </a>
+
+                    <a
+                        href="/coach"
+                        class="btn btn-secondary"
+                    >
+                        🤖 Coach
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <footer class="footer">
+
+        Personal Growth System
+
+        <br>
+
+        Predict • Learn • Improve • Grow 🌱
+
+    </footer>
+
+
+</div>
+
+</body>
+
+</html>
