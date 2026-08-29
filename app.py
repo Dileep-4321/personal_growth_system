@@ -1,5 +1,5 @@
-from flask import Flask, render_template, request, redirect, url_for
 
+from flask import Flask, render_template, request, redirect, url_for
 from database.database import (
     create_tables,
     get_db_connection
@@ -61,9 +61,16 @@ def daily_checkin():
             "exercise_minutes"
         ]
 
-        water_glasses = request.form[
-            "water_glasses"
+        # The form sends water in litres.
+        # Keep the existing database column (water_glasses)
+        # by converting litres to approximately 250 ml glasses.
+        water_liters = request.form[
+            "water_liters"
         ]
+
+        water_glasses = float(
+            water_liters
+        ) * 4
 
         sleep_hours = request.form[
             "sleep_hours"

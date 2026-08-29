@@ -1,7 +1,6 @@
 
 import os
 import sqlite3
-from urllib.parse import urlparse
 
 try:
     import psycopg2
@@ -31,9 +30,82 @@ SQLITE_DATABASE_PATH = os.path.join(
     "app.db"
 )
 
-# Render will provide this variable.
-# Locally, if it doesn't exist, SQLite is used.
 DATABASE_URL = os.getenv("DATABASE_URL")
+
+
+# ==========================================
+# POSTGRESQL COMPATIBILITY CONNECTION
+# ==========================================
+
+class PostgreSQLConnection:
+
+    def __init__(self, connection):
+        self.connection = connection
+
+    def execute(self, query, parameters=None):
+
+        query = query.replace("?", "%s")
+
+        cursor = self.connection.cursor()
+
+        if parameters is None:
+            cursor.execute(query)
+        else:
+            cursor.execute(query, parameters)
+
+        return PostgreSQLCursor(
+            cursor
+        )
+
+    def commit(self):
+        self.connection.commit()
+
+    def rollback(self):
+        self.connection.rollback()
+
+    def close(self):
+        self.connection.close()
+
+
+# ==========================================
+# POSTGRESQL CURSOR WRAPPER
+# ==========================================
+
+class PostgreSQLCursor:
+
+    def __init__(self, cursor):
+        self.cursor = cursor
+
+    def fetchone(self):
+        row = self.cursor.fetchone()
+
+        if row is None:
+            return None
+
+        return row
+
+    def fetchall(self):
+        return self.cursor.fetchall()
+
+    def __iter__(self):
+        return iter(
+            self.cursor.fetchall()
+        )
+
+    def close(self):
+        self.cursor.close()
+
+    @property
+    def rowcount(self):
+        return self.cursor.rowcount
+
+    @property
+    def lastrowid(self):
+
+        try:
+            return self.cursor.fetchone()
+        except Exception:
+            return None
 
 
 # ==========================================
@@ -42,28 +114,29 @@ DATABASE_URL = os.getenv("DATABASE_URL")
 
 def get_db_connection():
 
-    # --------------------------------------
-    # PostgreSQL
-    # --------------------------------------
+    # ======================================
+    # POSTGRESQL - RENDER
+    # ======================================
 
     if DATABASE_URL:
 
         if psycopg2 is None:
             raise RuntimeError(
-                "psycopg2 is required when DATABASE_URL is set."
+                "psycopg2-binary is not installed."
             )
 
         connection = psycopg2.connect(
-            DATABASE_URL,
-            cursor_factory=RealDictCursor
+            DATABASE_URL
         )
 
-        return connection
+        return PostgreSQLConnection(
+            connection
+        )
 
 
-    # --------------------------------------
-    # Local SQLite fallback
-    # --------------------------------------
+    # ======================================
+    # SQLITE - LOCAL DEVELOPMENT
+    # ======================================
 
     os.makedirs(
         DATABASE_DIR,
@@ -80,33 +153,6 @@ def get_db_connection():
 
 
 # ==========================================
-# DATABASE PLACEHOLDER HELPER
-# ==========================================
-
-def db_placeholder():
-
-    if DATABASE_URL:
-        return "%s"
-
-    return "?"
-
-
-# ==========================================
-# SQL ADAPTER
-# ==========================================
-
-def adapt_query(query):
-
-    if not DATABASE_URL:
-        return query
-
-    return query.replace(
-        "?",
-        "%s"
-    )
-
-
-# ==========================================
 # CREATE DATABASE TABLES
 # ==========================================
 
@@ -114,7 +160,6 @@ def create_tables():
 
     connection = get_db_connection()
 
-    cursor = connection.cursor()
 
     # ======================================
     # DAILY ACTIVITIES
@@ -122,7 +167,7 @@ def create_tables():
 
     if DATABASE_URL:
 
-        cursor.execute(
+        connection.execute(
             """
             CREATE TABLE IF NOT EXISTS daily_activities (
 
@@ -154,7 +199,7 @@ def create_tables():
 
     else:
 
-        cursor.execute(
+        connection.execute(
             """
             CREATE TABLE IF NOT EXISTS daily_activities (
 
@@ -191,7 +236,7 @@ def create_tables():
 
     if DATABASE_URL:
 
-        cursor.execute(
+        connection.execute(
             """
             CREATE TABLE IF NOT EXISTS ml_predictions (
 
@@ -218,7 +263,7 @@ def create_tables():
 
     else:
 
-        cursor.execute(
+        connection.execute(
             """
             CREATE TABLE IF NOT EXISTS ml_predictions (
 
@@ -250,7 +295,7 @@ def create_tables():
 
     if DATABASE_URL:
 
-        cursor.execute(
+        connection.execute(
             """
             CREATE TABLE IF NOT EXISTS goals (
 
@@ -271,7 +316,7 @@ def create_tables():
 
     else:
 
-        cursor.execute(
+        connection.execute(
             """
             CREATE TABLE IF NOT EXISTS goals (
 
@@ -293,13 +338,11 @@ def create_tables():
 
     connection.commit()
 
-    cursor.close()
-
     connection.close()
 
 
 # ==========================================
-# INITIALIZE DATABASE
+# INITIALIZE
 # ==========================================
 
 if __name__ == "__main__":
