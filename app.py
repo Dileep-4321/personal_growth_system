@@ -4,7 +4,7 @@ from database.database import (
     create_tables,
     get_db_connection
 )
-
+create_tables()
 from services.analytics import (
     calculate_averages,
     calculate_growth_scores,

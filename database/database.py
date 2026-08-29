@@ -1,13 +1,10 @@
-
 import os
 import sqlite3
 
 try:
     import psycopg2
-    from psycopg2.extras import RealDictCursor
 except ImportError:
     psycopg2 = None
-    RealDictCursor = None
 
 
 # ==========================================
@@ -30,11 +27,13 @@ SQLITE_DATABASE_PATH = os.path.join(
     "app.db"
 )
 
-DATABASE_URL = os.getenv("DATABASE_URL")
+DATABASE_URL = os.getenv(
+    "DATABASE_URL"
+)
 
 
 # ==========================================
-# POSTGRESQL COMPATIBILITY CONNECTION
+# POSTGRESQL CONNECTION WRAPPER
 # ==========================================
 
 class PostgreSQLConnection:
@@ -42,28 +41,49 @@ class PostgreSQLConnection:
     def __init__(self, connection):
         self.connection = connection
 
-    def execute(self, query, parameters=None):
+    def execute(
+        self,
+        query,
+        parameters=None
+    ):
 
-        query = query.replace("?", "%s")
+        # Convert SQLite-style ? placeholders
+        # into PostgreSQL %s placeholders.
+
+        query = query.replace(
+            "?",
+            "%s"
+        )
 
         cursor = self.connection.cursor()
 
         if parameters is None:
-            cursor.execute(query)
+
+            cursor.execute(
+                query
+            )
+
         else:
-            cursor.execute(query, parameters)
+
+            cursor.execute(
+                query,
+                parameters
+            )
 
         return PostgreSQLCursor(
             cursor
         )
 
     def commit(self):
+
         self.connection.commit()
 
     def rollback(self):
+
         self.connection.rollback()
 
     def close(self):
+
         self.connection.close()
 
 
@@ -74,42 +94,43 @@ class PostgreSQLConnection:
 class PostgreSQLCursor:
 
     def __init__(self, cursor):
+
         self.cursor = cursor
 
     def fetchone(self):
-        row = self.cursor.fetchone()
 
-        if row is None:
-            return None
-
-        return row
+        return self.cursor.fetchone()
 
     def fetchall(self):
+
         return self.cursor.fetchall()
 
     def __iter__(self):
+
         return iter(
             self.cursor.fetchall()
         )
 
     def close(self):
+
         self.cursor.close()
 
     @property
     def rowcount(self):
+
         return self.cursor.rowcount
 
     @property
     def lastrowid(self):
 
-        try:
-            return self.cursor.fetchone()
-        except Exception:
-            return None
+        # PostgreSQL does not provide SQLite's
+        # lastrowid directly.
+
+        return None
 
 
 # ==========================================
-# DATABASE CONNECTION
+# GET DATABASE CONNECTION
 # ==========================================
 
 def get_db_connection():
@@ -121,6 +142,7 @@ def get_db_connection():
     if DATABASE_URL:
 
         if psycopg2 is None:
+
             raise RuntimeError(
                 "psycopg2-binary is not installed."
             )
@@ -147,7 +169,9 @@ def get_db_connection():
         SQLITE_DATABASE_PATH
     )
 
-    connection.row_factory = sqlite3.Row
+    connection.row_factory = (
+        sqlite3.Row
+    )
 
     return connection
 
@@ -254,8 +278,10 @@ def create_tables():
 
                 model_name TEXT,
 
-                FOREIGN KEY (activity_id)
-                    REFERENCES daily_activities(id)
+                FOREIGN KEY (
+                    activity_id
+                )
+                REFERENCES daily_activities(id)
 
             )
             """
@@ -281,8 +307,10 @@ def create_tables():
 
                 model_name TEXT,
 
-                FOREIGN KEY (activity_id)
-                    REFERENCES daily_activities(id)
+                FOREIGN KEY (
+                    activity_id
+                )
+                REFERENCES daily_activities(id)
 
             )
             """
@@ -336,20 +364,28 @@ def create_tables():
         )
 
 
+    # ======================================
+    # SAVE TABLE CREATION
+    # ======================================
+
     connection.commit()
 
     connection.close()
 
 
 # ==========================================
-# INITIALIZE
+# INITIALIZE DATABASE
+# ==========================================
+
+create_tables()
+
+
+# ==========================================
+# DIRECT EXECUTION
 # ==========================================
 
 if __name__ == "__main__":
 
-    create_tables()
-
     print(
         "Database tables created successfully!"
     )
-
