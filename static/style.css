@@ -1,26 +1,13 @@
-/* ==========================================
-   PERSONAL GROWTH SYSTEM
-   CLEAN MODERN UI
-========================================== */
+```css
+/* =========================================================
+   GROWTHOS — GLOBAL DESIGN SYSTEM
+   Large, readable, modern UI
+   ========================================================= */
 
-:root {
-    --bg: #f6f7fb;
-    --card: #ffffff;
-    --text: #172033;
-    --muted: #6b7280;
-    --border: #e7eaf0;
-    --primary: #5b5ce2;
-    --primary-dark: #4748c7;
-    --success: #16a34a;
-    --warning: #d97706;
-    --danger: #dc2626;
-    --shadow: 0 8px 30px rgba(20, 30, 55, 0.07);
-    --radius: 18px;
-}
 
-/* ==========================================
+/* =========================================================
    RESET
-========================================== */
+   ========================================================= */
 
 * {
     box-sizing: border-box;
@@ -33,66 +20,79 @@ html {
 body {
     margin: 0;
     padding: 0;
-    background: var(--bg);
-    color: var(--text);
+
+    background: #f6f7fb;
+
+    color: #101828;
+
     font-family:
-        Inter,
         -apple-system,
         BlinkMacSystemFont,
         "Segoe UI",
         Arial,
         sans-serif;
-    line-height: 1.6;
-}
 
-a {
-    color: inherit;
-    text-decoration: none;
-}
+    font-size: 18px;
 
-button,
-input,
-select,
-textarea {
-    font: inherit;
+    line-height: 1.65;
+
+    -webkit-font-smoothing: antialiased;
 }
 
 
-/* ==========================================
-   LAYOUT
-========================================== */
+/* =========================================================
+   PAGE
+   ========================================================= */
 
 .page {
     min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
 }
+
+
+/* =========================================================
+   CONTAINER
+   ========================================================= */
 
 .container {
-    width: min(1200px, calc(100% - 40px));
-    margin: 0 auto;
+    width: min(1180px, calc(100% - 40px));
+
+    margin-left: auto;
+    margin-right: auto;
 }
 
 
-/* ==========================================
+/* =========================================================
    NAVBAR
-========================================== */
+   ========================================================= */
 
 .navbar {
     position: sticky;
+
     top: 0;
-    z-index: 100;
 
-    background: rgba(255, 255, 255, 0.94);
+    z-index: 1000;
 
-    backdrop-filter: blur(12px);
+    width: 100%;
+
+    background:
+        rgba(255, 255, 255, 0.94);
+
+    backdrop-filter: blur(14px);
+
+    -webkit-backdrop-filter: blur(14px);
 
     border-bottom:
-        1px solid var(--border);
+        1px solid #e9eaee;
 }
 
 .navbar-inner {
-    width: min(1200px, calc(100% - 40px));
+    width: min(1180px, calc(100% - 40px));
 
-    min-height: 72px;
+    min-height: 76px;
 
     margin: auto;
 
@@ -105,547 +105,156 @@ textarea {
     gap: 25px;
 }
 
+
+/* =========================================================
+   BRAND
+   ========================================================= */
+
 .brand {
     display: flex;
 
     align-items: center;
 
-    gap: 10px;
+    gap: 11px;
 
-    font-size: 20px;
+    color: #101828;
 
-    font-weight: 800;
+    text-decoration: none;
+
+    font-size: 22px;
+
+    font-weight: 900;
+
+    letter-spacing: -0.5px;
+
+    white-space: nowrap;
 }
 
 .brand-icon {
-    width: 38px;
-    height: 38px;
+    width: 42px;
 
-    display: flex;
+    height: 42px;
 
-    align-items: center;
-    justify-content: center;
+    display: grid;
 
-    border-radius: 12px;
+    place-items: center;
 
-    background: var(--primary);
+    border-radius: 13px;
 
-    color: white;
+    background:
+        linear-gradient(
+            135deg,
+            #efeeff,
+            #e9e4ff
+        );
 
-    font-size: 20px;
+    font-size: 22px;
 }
+
+
+/* =========================================================
+   NAV LINKS
+   ========================================================= */
 
 .nav-links {
     display: flex;
 
     align-items: center;
 
-    gap: 6px;
+    gap: 5px;
 
     flex-wrap: wrap;
+
+    justify-content: flex-end;
 }
 
 .nav-links a {
-    padding: 9px 13px;
+    padding:
+        10px
+        13px;
 
     border-radius: 10px;
 
-    color: var(--muted);
+    color: #667085;
 
-    font-size: 14px;
+    text-decoration: none;
 
-    font-weight: 600;
+    font-size: 15px;
 
-    transition: 0.2s;
+    font-weight: 750;
+
+    transition:
+        background .15s ease,
+        color .15s ease,
+        transform .15s ease;
 }
 
 .nav-links a:hover {
-    background: #f0f1ff;
+    background: #f2f1ff;
 
-    color: var(--primary);
+    color: #5146c7;
+
+    transform: translateY(-1px);
 }
 
 
-/* ==========================================
-   PAGE HEADER
-========================================== */
+/* =========================================================
+   GENERAL HEADINGS
+   ========================================================= */
 
-.page-header {
-    padding: 42px 0 28px;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #101828;
+
+    line-height: 1.2;
+
+    letter-spacing: -0.4px;
 }
 
-.page-header h1 {
-    margin: 0;
-
-    font-size: 34px;
-
-    letter-spacing: -0.8px;
+h1 {
+    font-size: 48px;
 }
 
-.page-header p {
-    margin: 7px 0 0;
-
-    color: var(--muted);
-
-    font-size: 15px;
-}
-
-
-/* ==========================================
-   CARDS
-========================================== */
-
-.card {
-    background: var(--card);
-
-    border:
-        1px solid var(--border);
-
-    border-radius: var(--radius);
-
-    padding: 24px;
-
-    box-shadow: var(--shadow);
-}
-
-.card h2,
-.card h3 {
-    margin-top: 0;
-}
-
-
-/* ==========================================
-   STAT GRID
-========================================== */
-
-.stats-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(4, minmax(0, 1fr));
-
-    gap: 18px;
-
-    margin-bottom: 24px;
-}
-
-.stat-card {
-    background: var(--card);
-
-    border:
-        1px solid var(--border);
-
-    border-radius: var(--radius);
-
-    padding: 22px;
-
-    box-shadow: var(--shadow);
-
-    transition:
-        transform 0.2s,
-        box-shadow 0.2s;
-}
-
-.stat-card:hover {
-    transform: translateY(-2px);
-
-    box-shadow:
-        0 12px 35px
-        rgba(20, 30, 55, 0.10);
-}
-
-.stat-top {
-    display: flex;
-
-    align-items: center;
-
-    justify-content: space-between;
-
-    margin-bottom: 15px;
-}
-
-.stat-icon {
-    width: 42px;
-    height: 42px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 12px;
-
-    background: #f0f1ff;
-
-    font-size: 21px;
-}
-
-.stat-value {
+h2 {
     font-size: 30px;
-
-    font-weight: 800;
-
-    line-height: 1.1;
 }
 
-.stat-label {
-    margin-top: 7px;
+h3 {
+    font-size: 23px;
+}
 
-    color: var(--muted);
+p {
+    font-size: 18px;
 
-    font-size: 13px;
-
-    font-weight: 600;
+    line-height: 1.75;
 }
 
 
-/* ==========================================
-   SECTION
-========================================== */
+/* =========================================================
+   LINKS
+   ========================================================= */
 
-.section {
-    margin-bottom: 24px;
-}
-
-.section-title {
-    display: flex;
-
-    align-items: center;
-
-    justify-content: space-between;
-
-    gap: 15px;
-
-    margin-bottom: 15px;
-}
-
-.section-title h2 {
-    margin: 0;
-
-    font-size: 21px;
-
-    letter-spacing: -0.3px;
+a {
+    color: #635bff;
 }
 
 
-/* ==========================================
-   SCORE CARDS
-========================================== */
-
-.score-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(5, minmax(0, 1fr));
-
-    gap: 14px;
-}
-
-.score-card {
-    background: var(--card);
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 16px;
-
-    padding: 20px;
-
-    text-align: center;
-}
-
-.score-number {
-    font-size: 29px;
-
-    font-weight: 800;
-}
-
-.score-label {
-    color: var(--muted);
-
-    margin-top: 4px;
-
-    font-size: 13px;
-
-    font-weight: 600;
-}
-
-
-/* ==========================================
-   TWO / THREE COLUMN
-========================================== */
-
-.two-column {
-    display: grid;
-
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-
-    gap: 20px;
-}
-
-.three-column {
-    display: grid;
-
-    grid-template-columns:
-        repeat(3, minmax(0, 1fr));
-
-    gap: 18px;
-}
-
-
-/* ==========================================
-   GOALS
-========================================== */
-
-.goal-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(3, minmax(0, 1fr));
-
-    gap: 18px;
-}
-
-.goal-card {
-    background: var(--card);
-
-    border:
-        1px solid var(--border);
-
-    border-radius: var(--radius);
-
-    padding: 22px;
-
-    box-shadow: var(--shadow);
-}
-
-.goal-header {
-    display: flex;
-
-    justify-content: space-between;
-
-    align-items: center;
-
-    gap: 10px;
-}
-
-.goal-name {
-    font-size: 17px;
-
-    font-weight: 800;
-}
-
-.goal-status {
-    font-size: 12px;
-
-    font-weight: 700;
-
-    padding: 5px 9px;
-
-    border-radius: 20px;
-
-    background: #eefbf2;
-
-    color: var(--success);
-}
-
-.goal-progress {
-    margin: 18px 0 8px;
-
-    font-size: 32px;
-
-    font-weight: 800;
-}
-
-.progress-bar {
-    height: 9px;
-
-    width: 100%;
-
-    background: #eceef3;
-
-    border-radius: 20px;
-
-    overflow: hidden;
-}
-
-.progress {
-    height: 100%;
-
-    background: var(--primary);
-
-    border-radius: inherit;
-
-    transition: width 0.5s ease;
-}
-
-.goal-meta {
-    display: flex;
-
-    justify-content: space-between;
-
-    color: var(--muted);
-
-    font-size: 13px;
-
-    margin-top: 9px;
-}
-
-.goal-recommendation {
-    margin-top: 15px;
-
-    padding-top: 14px;
-
-    border-top:
-        1px solid var(--border);
-
-    color: var(--muted);
-
-    font-size: 13px;
-}
-
-
-/* ==========================================
-   ACHIEVEMENT
-========================================== */
-
-.achievement-card {
-    display: flex;
-
-    align-items: center;
-
-    gap: 25px;
-
-    padding: 25px;
-}
-
-.achievement-score {
-    min-width: 105px;
-    min-height: 105px;
-
-    border-radius: 50%;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    background: #f0f1ff;
-
-    color: var(--primary);
-
-    font-size: 27px;
-
-    font-weight: 800;
-}
-
-.achievement-info h3 {
-    margin: 0 0 5px;
-
-    font-size: 19px;
-}
-
-.achievement-info p {
-    margin: 0;
-
-    color: var(--muted);
-
-    font-size: 14px;
-}
-
-
-/* ==========================================
-   FORMS
-========================================== */
-
-.form-card {
-    max-width: 850px;
-
-    margin: 0 auto;
-
-    background: var(--card);
-
-    border:
-        1px solid var(--border);
-
-    border-radius: var(--radius);
-
-    padding: 30px;
-
-    box-shadow: var(--shadow);
-}
-
-.form-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-
-    gap: 18px;
-}
-
-.form-group {
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 7px;
-}
-
-.form-group.full {
-    grid-column: 1 / -1;
-}
-
-.form-group label {
-    font-size: 13px;
-
-    font-weight: 700;
-
-    color: #374151;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-
-    padding: 12px 14px;
-
-    border:
-        1px solid #dfe3ea;
-
-    border-radius: 11px;
-
-    outline: none;
-
-    background: white;
-
-    color: var(--text);
-
-    transition: 0.2s;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    border-color: var(--primary);
-
-    box-shadow:
-        0 0 0 3px
-        rgba(91, 92, 226, 0.10);
-}
-
-.form-group textarea {
-    min-height: 110px;
-
-    resize: vertical;
-}
-
-
-/* ==========================================
+/* =========================================================
    BUTTONS
-========================================== */
+   ========================================================= */
+
+button,
+.btn {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
 
 .btn {
     display: inline-flex;
@@ -654,429 +263,329 @@ textarea {
 
     justify-content: center;
 
-    gap: 8px;
+    min-height: 52px;
 
-    border: none;
+    padding:
+        0
+        20px;
 
-    border-radius: 11px;
+    border-radius: 12px;
 
-    padding: 11px 17px;
+    text-decoration: none;
 
-    cursor: pointer;
+    font-size: 16px;
 
-    font-weight: 700;
-
-    font-size: 14px;
+    font-weight: 850;
 
     transition:
-        transform 0.15s,
-        background 0.2s;
+        transform .15s ease,
+        box-shadow .15s ease,
+        background .15s ease;
 }
 
 .btn:hover {
-    transform: translateY(-1px);
+    transform: translateY(-2px);
 }
 
 .btn-primary {
-    background: var(--primary);
-
     color: white;
-}
 
-.btn-primary:hover {
-    background: var(--primary-dark);
+    background:
+        linear-gradient(
+            135deg,
+            #635bff,
+            #7c3aed
+        );
+
+    box-shadow:
+        0 8px 22px
+        rgba(99,91,255,.2);
 }
 
 .btn-secondary {
-    background: #eef0f5;
-
-    color: #374151;
-}
-
-.btn-danger {
-    background: #fff0f0;
-
-    color: var(--danger);
-}
-
-.form-actions {
-    margin-top: 24px;
-
-    display: flex;
-
-    justify-content: flex-end;
-
-    gap: 10px;
-}
-
-
-/* ==========================================
-   TABLE
-========================================== */
-
-.table-wrapper {
-    width: 100%;
-
-    overflow-x: auto;
+    color: #344054;
 
     background: white;
 
     border:
-        1px solid var(--border);
-
-    border-radius: var(--radius);
-
-    box-shadow: var(--shadow);
-}
-
-table {
-    width: 100%;
-
-    border-collapse: collapse;
-
-    min-width: 700px;
-}
-
-thead {
-    background: #f8f9fc;
-}
-
-th {
-    text-align: left;
-
-    padding: 14px 17px;
-
-    color: #4b5563;
-
-    font-size: 12px;
-
-    text-transform: uppercase;
-
-    letter-spacing: 0.4px;
-}
-
-td {
-    padding: 15px 17px;
-
-    border-top:
-        1px solid var(--border);
-
-    font-size: 14px;
-}
-
-tbody tr:hover {
-    background: #fafbff;
+        1px solid #dfe3ea;
 }
 
 
-/* ==========================================
-   COACH
-========================================== */
+/* =========================================================
+   CARDS
+   ========================================================= */
 
-.coach-card {
-    background: var(--card);
+.card {
+    background: white;
 
     border:
-        1px solid var(--border);
-
-    border-radius: var(--radius);
-
-    padding: 27px;
-
-    box-shadow: var(--shadow);
-
-    margin-bottom: 18px;
-}
-
-.coach-header {
-    display: flex;
-
-    align-items: center;
-
-    gap: 14px;
-
-    margin-bottom: 18px;
-}
-
-.coach-icon {
-    width: 50px;
-    height: 50px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 15px;
-
-    background: #f0f1ff;
-
-    font-size: 25px;
-}
-
-.coach-title {
-    margin: 0;
-
-    font-size: 21px;
-}
-
-.coach-text {
-    color: #4b5563;
-
-    font-size: 15px;
-
-    line-height: 1.7;
-}
-
-.priority-card {
-    border-left:
-        4px solid var(--primary);
-}
-
-.priority-level {
-    display: inline-block;
-
-    margin-top: 8px;
-
-    padding: 5px 10px;
+        1px solid #e4e7ec;
 
     border-radius: 20px;
 
-    background: #f0f1ff;
+    box-shadow:
+        0 8px 28px
+        rgba(15,23,42,.045);
+}
 
-    color: var(--primary);
 
-    font-size: 12px;
+/* =========================================================
+   FORM ELEMENTS
+   ========================================================= */
+
+input,
+select,
+textarea {
+    font-family: inherit;
+
+    font-size: 17px;
+
+    color: #101828;
+
+    background: white;
+
+    border:
+        1px solid #d0d5dd;
+
+    border-radius: 12px;
+
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #635bff;
+
+    box-shadow:
+        0 0 0 4px
+        rgba(99,91,255,.1);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #98a2b3;
+}
+
+
+/* =========================================================
+   LABELS
+   ========================================================= */
+
+label {
+    color: #344054;
+
+    font-size: 15px;
 
     font-weight: 800;
 }
 
 
-/* ==========================================
-   STREAK
-========================================== */
+/* =========================================================
+   TABLES
+   ========================================================= */
 
-.streak-card {
-    display: flex;
-
-    align-items: center;
-
-    gap: 16px;
+table {
+    font-size: 16px;
 }
 
-.streak-icon {
-    width: 55px;
-    height: 55px;
-
-    border-radius: 15px;
-
-    background: #fff5e9;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    font-size: 28px;
-}
-
-.streak-number {
-    font-size: 27px;
-
-    font-weight: 800;
-
-    line-height: 1;
-}
-
-.streak-label {
-    color: var(--muted);
-
+th {
     font-size: 13px;
-
-    margin-top: 4px;
-}
-
-
-/* ==========================================
-   PREDICTION
-========================================== */
-
-.prediction-card {
-    text-align: center;
-
-    padding: 35px;
-}
-
-.prediction-value {
-    font-size: 50px;
 
     font-weight: 900;
 
-    color: var(--primary);
-
-    line-height: 1;
+    letter-spacing: .35px;
 }
 
-.prediction-unit {
-    color: var(--muted);
-
-    margin-top: 8px;
-
-    font-size: 14px;
+td {
+    font-size: 16px;
 }
 
 
-/* ==========================================
-   INSIGHTS
-========================================== */
+/* =========================================================
+   BADGES
+   ========================================================= */
 
-.insight {
-    padding: 17px;
+.badge {
+    display: inline-flex;
 
-    border:
-        1px solid var(--border);
+    align-items: center;
 
-    background: #fafbff;
+    justify-content: center;
 
-    border-radius: 13px;
+    min-height: 32px;
 
-    margin-bottom: 12px;
+    padding:
+        5px
+        11px;
 
-    font-size: 14px;
-}
+    border-radius: 999px;
 
-.insight:last-child {
-    margin-bottom: 0;
-}
+    font-size: 12px;
 
-.insight-title {
-    font-weight: 800;
-
-    margin-bottom: 4px;
-}
-
-.insight-text {
-    color: var(--muted);
+    font-weight: 900;
 }
 
 
-/* ==========================================
-   EMPTY STATE
-========================================== */
-
-.empty-state {
-    text-align: center;
-
-    padding: 50px 25px;
-
-    color: var(--muted);
-}
-
-.empty-icon {
-    font-size: 45px;
-
-    margin-bottom: 10px;
-}
-
-.empty-state h3 {
-    color: var(--text);
-
-    margin: 0 0 5px;
-}
-
-
-/* ==========================================
-   ALERTS
-========================================== */
-
-.alert {
-    padding: 13px 16px;
-
-    border-radius: 11px;
-
-    margin-bottom: 18px;
-
-    font-size: 14px;
-
-    font-weight: 600;
-}
-
-.alert-success {
-    background: #edf9f0;
-
-    color: #15803d;
-}
-
-.alert-warning {
-    background: #fff8e8;
-
-    color: #b45309;
-}
-
-.alert-danger {
-    background: #fff0f0;
-
-    color: #b91c1c;
-}
-
-
-/* ==========================================
+/* =========================================================
    FOOTER
-========================================== */
+   ========================================================= */
 
 .footer {
+    width: 100%;
+
+    margin-top: auto;
+
+    padding:
+        38px
+        20px;
+
     text-align: center;
 
-    padding: 35px 0;
+    color: #98a2b3;
 
-    color: var(--muted);
+    font-size: 14px;
 
-    font-size: 13px;
+    line-height: 1.8;
+
+    border-top:
+        1px solid #e8e9ed;
+
+    background: white;
+}
+
+.footer strong {
+    color: #667085;
+
+    font-size: 16px;
 }
 
 
-/* ==========================================
-   RESPONSIVE
-========================================== */
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
 
-@media (max-width: 1000px) {
+::-webkit-scrollbar {
+    width: 9px;
 
-    .stats-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-    }
+    height: 9px;
+}
 
-    .score-grid {
-        grid-template-columns:
-            repeat(3, minmax(0, 1fr));
-    }
+::-webkit-scrollbar-track {
+    background: #f2f3f5;
+}
 
-    .goal-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-    }
+::-webkit-scrollbar-thumb {
+    background: #c9cbd2;
 
-    .three-column {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-    }
+    border-radius: 999px;
+}
 
+::-webkit-scrollbar-thumb:hover {
+    background: #aeb1ba;
 }
 
 
-@media (max-width: 700px) {
+/* =========================================================
+   SELECTION
+   ========================================================= */
 
-    .container,
-    .navbar-inner {
-        width: min(100% - 24px, 1200px);
+::selection {
+    background: #ddd9ff;
+
+    color: #30265a;
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    body {
+        font-size: 17px;
+    }
+
+    .container {
+        width:
+            calc(100% - 30px);
     }
 
     .navbar-inner {
-        padding: 10px 0;
+        width:
+            calc(100% - 30px);
 
-        align-items: flex-start;
+        min-height: 70px;
+    }
 
-        flex-direction: column;
+    .nav-links {
+        gap: 2px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+
+        padding:
+            8px
+            10px;
+    }
+
+    h1 {
+        font-size: 42px;
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+
+    p {
+        font-size: 17px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+    body {
+        font-size: 17px;
+    }
+
+    .container {
+        width:
+            calc(100% - 24px);
+    }
+
+    .navbar-inner {
+        width:
+            calc(100% - 24px);
+
+        padding:
+            10px
+            0;
+
+        align-items:
+            flex-start;
+
+        flex-direction:
+            column;
+
+        gap: 10px;
+    }
+
+    .brand {
+        font-size: 20px;
+    }
+
+    .brand-icon {
+        width: 38px;
+
+        height: 38px;
     }
 
     .nav-links {
@@ -1084,73 +593,84 @@ tbody tr:hover {
 
         overflow-x: auto;
 
+        justify-content:
+            flex-start;
+
         flex-wrap: nowrap;
 
-        padding-bottom: 3px;
+        padding-bottom: 4px;
     }
 
-    .page-header {
-        padding: 28px 0 20px;
+    .nav-links a {
+        flex-shrink: 0;
+
+        font-size: 14px;
     }
 
-    .page-header h1 {
-        font-size: 27px;
+    h1 {
+        font-size: 36px;
     }
 
-    .stats-grid,
-    .score-grid,
-    .goal-grid,
-    .two-column,
-    .three-column,
-    .form-grid {
-        grid-template-columns: 1fr;
+    h2 {
+        font-size: 25px;
     }
 
-    .form-group.full {
-        grid-column: auto;
+    h3 {
+        font-size: 21px;
     }
 
-    .card,
-    .stat-card,
-    .goal-card,
-    .coach-card,
-    .form-card {
-        padding: 19px;
+    p {
+        font-size: 16px;
+
+        line-height: 1.7;
     }
 
-    .achievement-card {
-        flex-direction: column;
-
-        text-align: center;
+    input,
+    select,
+    textarea {
+        font-size: 16px;
     }
 
-    .form-actions {
-        flex-direction: column;
-    }
-
-    .form-actions .btn {
+    .btn {
         width: 100%;
+
+        min-height: 54px;
+
+        font-size: 16px;
     }
 
+    .footer {
+        padding:
+            30px
+            15px;
+    }
 }
 
 
-/* ==========================================
-   SMALL SCREEN
-========================================== */
+/* =========================================================
+   VERY SMALL PHONES
+   ========================================================= */
 
-@media (max-width: 430px) {
+@media (max-width: 400px) {
 
-    .stat-value {
-        font-size: 25px;
+    h1 {
+        font-size: 32px;
     }
 
-    .score-number {
-        font-size: 25px;
+    h2 {
+        font-size: 23px;
     }
 
-    .prediction-value {
-        font-size: 40px;
+    .brand {
+        font-size: 19px;
     }
 
+    .nav-links a {
+        font-size: 13px;
+
+        padding:
+            7px
+            9px;
+    }
 }
+```

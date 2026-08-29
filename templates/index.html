@@ -1,32 +1,863 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>Personal Growth System</title>
+    <title>GrowthOS | Personal Growth Intelligence</title>
 
     <link
         rel="stylesheet"
         href="{{ url_for('static', filename='style.css') }}"
     >
 
+    <style>
+        /* =========================================
+           LANDING PAGE
+           ========================================= */
+
+        .landing {
+            overflow: hidden;
+        }
+
+        .hero {
+            position: relative;
+            padding: 82px 0 70px;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 480px;
+            height: 480px;
+            border-radius: 50%;
+            background: rgba(99, 91, 255, .10);
+            filter: blur(5px);
+            top: -180px;
+            right: -180px;
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 1;
+
+            display: grid;
+            grid-template-columns: 1.08fr .92fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 8px 13px;
+            border-radius: 999px;
+
+            background: #eeecff;
+            color: #5148d8;
+
+            font-size: 12px;
+            font-weight: 800;
+
+            margin-bottom: 20px;
+        }
+
+        .hero-badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #635bff;
+            box-shadow: 0 0 0 5px rgba(99,91,255,.10);
+        }
+
+        .hero h1 {
+            margin: 0;
+
+            max-width: 700px;
+
+            font-family:
+                'Plus Jakarta Sans',
+                sans-serif;
+
+            font-size:
+                clamp(42px, 6vw, 72px);
+
+            line-height: 1.03;
+
+            letter-spacing: -3px;
+        }
+
+        .hero h1 span {
+            background:
+                linear-gradient(
+                    135deg,
+                    #635bff,
+                    #9b5cff
+                );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            color: transparent;
+        }
+
+        .hero-description {
+            max-width: 620px;
+
+            margin: 25px 0 0;
+
+            color: #667085;
+
+            font-size: 17px;
+
+            line-height: 1.8;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+
+            margin-top: 30px;
+        }
+
+        .hero-actions .btn {
+            padding: 14px 20px;
+        }
+
+        .hero-note {
+            margin-top: 18px;
+
+            color: #98a2b3;
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================================
+           DASHBOARD PREVIEW
+           ========================================= */
+
+        .preview-wrap {
+            position: relative;
+        }
+
+        .preview-glow {
+            position: absolute;
+
+            inset: 20px -25px -25px 20px;
+
+            border-radius: 35px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(99,91,255,.17),
+                    rgba(139,92,246,.06)
+                );
+
+            filter: blur(25px);
+        }
+
+        .dashboard-preview {
+            position: relative;
+            z-index: 1;
+
+            border:
+                1px solid
+                rgba(255,255,255,.85);
+
+            border-radius: 27px;
+
+            padding: 19px;
+
+            background:
+                rgba(255,255,255,.84);
+
+            backdrop-filter:
+                blur(22px);
+
+            box-shadow:
+                0 30px 90px
+                rgba(45,40,100,.14);
+        }
+
+        .preview-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 17px;
+        }
+
+        .preview-title {
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .preview-dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        .preview-dots span {
+            width: 6px;
+            height: 6px;
+
+            border-radius: 50%;
+
+            background: #d0d5dd;
+        }
+
+        .preview-score {
+            position: relative;
+
+            padding: 22px;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #151936,
+                    #2b2450
+                );
+
+            color: white;
+
+            overflow: hidden;
+        }
+
+        .preview-score::after {
+            content: "";
+
+            position: absolute;
+
+            width: 150px;
+            height: 150px;
+
+            right: -60px;
+            top: -80px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(139,92,246,.20);
+        }
+
+        .preview-score-label {
+            position: relative;
+            z-index: 1;
+
+            color:
+                rgba(255,255,255,.65);
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            text-transform:
+                uppercase;
+
+            letter-spacing: 1px;
+        }
+
+        .preview-score-value {
+            position: relative;
+            z-index: 1;
+
+            margin-top: 8px;
+
+            font-family:
+                'Plus Jakarta Sans',
+                sans-serif;
+
+            font-size: 45px;
+
+            font-weight: 800;
+
+            line-height: 1;
+        }
+
+        .preview-score-value small {
+            color:
+                rgba(255,255,255,.45);
+
+            font-size: 15px;
+        }
+
+        .preview-growth {
+            position: relative;
+            z-index: 1;
+
+            margin-top: 8px;
+
+            color: #a7f3d0;
+
+            font-size: 11px;
+
+            font-weight: 800;
+        }
+
+        .preview-metrics {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2,1fr);
+
+            gap: 10px;
+
+            margin-top: 10px;
+        }
+
+        .preview-metric {
+            padding: 13px;
+
+            border:
+                1px solid
+                #edf0f5;
+
+            border-radius: 15px;
+
+            background: #fff;
+        }
+
+        .preview-metric-top {
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            color: #667085;
+
+            font-size: 10px;
+
+            font-weight: 800;
+        }
+
+        .preview-metric-value {
+            margin-top: 6px;
+
+            font-family:
+                'Plus Jakarta Sans',
+                sans-serif;
+
+            font-size: 19px;
+
+            font-weight: 800;
+        }
+
+        .mini-bar {
+            height: 5px;
+
+            margin-top: 8px;
+
+            border-radius: 99px;
+
+            background: #eef0f5;
+
+            overflow: hidden;
+        }
+
+        .mini-bar span {
+            display: block;
+
+            height: 100%;
+
+            border-radius: inherit;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #635bff,
+                    #9b5cff
+                );
+        }
+
+
+        /* =========================================
+           TRUST / STATS
+           ========================================= */
+
+        .trust-row {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3,1fr);
+
+            gap: 15px;
+
+            margin-top: 28px;
+        }
+
+        .trust-item {
+            padding: 15px;
+
+            border:
+                1px solid
+                #eaecf0;
+
+            border-radius: 16px;
+
+            background:
+                rgba(255,255,255,.65);
+
+            text-align: center;
+        }
+
+        .trust-number {
+            font-family:
+                'Plus Jakarta Sans',
+                sans-serif;
+
+            font-size: 20px;
+
+            font-weight: 800;
+        }
+
+        .trust-label {
+            color: #98a2b3;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================================
+           FEATURES
+           ========================================= */
+
+        .landing-section {
+            padding: 70px 0;
+        }
+
+        .center-heading {
+            text-align: center;
+
+            max-width: 650px;
+
+            margin:
+                0
+                auto
+                35px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+
+            margin-bottom: 10px;
+
+            color: #635bff;
+
+            font-size: 11px;
+
+            font-weight: 900;
+
+            letter-spacing: 1.2px;
+
+            text-transform:
+                uppercase;
+        }
+
+        .center-heading h2 {
+            margin: 0;
+
+            font-size:
+                clamp(28px,4vw,40px);
+
+            line-height: 1.15;
+        }
+
+        .center-heading p {
+            margin-top: 12px;
+
+            color: #667085;
+
+            font-size: 14px;
+        }
+
+        .feature-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3,1fr);
+
+            gap: 17px;
+        }
+
+        .feature-card {
+            position: relative;
+
+            padding: 25px;
+
+            min-height: 195px;
+
+            border:
+                1px solid
+                #e8eaf0;
+
+            border-radius: 22px;
+
+            background:
+                rgba(255,255,255,.82);
+
+            box-shadow:
+                0 7px 25px
+                rgba(15,23,42,.035);
+
+            transition:
+                transform .22s ease,
+                box-shadow .22s ease;
+        }
+
+        .feature-card:hover {
+            transform:
+                translateY(-6px);
+
+            box-shadow:
+                0 20px 45px
+                rgba(15,23,42,.09);
+        }
+
+        .feature-number {
+            position: absolute;
+
+            top: 22px;
+            right: 22px;
+
+            color: #d8dbe5;
+
+            font-size: 11px;
+
+            font-weight: 900;
+        }
+
+        .feature-icon {
+            width: 49px;
+            height: 49px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #efeeff,
+                    #f8f4ff
+                );
+
+            font-size: 22px;
+
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            margin:
+                0
+                0
+                7px;
+
+            font-size: 16px;
+        }
+
+        .feature-card p {
+            margin: 0;
+
+            color: #667085;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =========================================
+           WORKFLOW
+           ========================================= */
+
+        .workflow {
+            position: relative;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(5,1fr);
+
+            gap: 10px;
+        }
+
+        .workflow::before {
+            content: "";
+
+            position: absolute;
+
+            left: 9%;
+            right: 9%;
+            top: 39px;
+
+            height: 1px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #d9d6ff,
+                    #e7d9ff
+                );
+
+            z-index: 0;
+        }
+
+        .workflow-step {
+            position: relative;
+            z-index: 1;
+
+            text-align: center;
+        }
+
+        .workflow-icon {
+            width: 78px;
+            height: 78px;
+
+            margin: 0 auto 15px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 24px;
+
+            background: white;
+
+            border:
+                1px solid
+                #e5e7ef;
+
+            box-shadow:
+                0 12px 30px
+                rgba(15,23,42,.07);
+
+            font-size: 25px;
+        }
+
+        .workflow-step h3 {
+            margin:
+                0
+                0
+                4px;
+
+            font-size: 14px;
+        }
+
+        .workflow-step p {
+            margin: 0;
+
+            color: #98a2b3;
+
+            font-size: 11px;
+        }
+
+
+        /* =========================================
+           FINAL CTA
+           ========================================= */
+
+        .final-cta {
+            position: relative;
+
+            overflow: hidden;
+
+            text-align: center;
+
+            padding:
+                65px
+                30px;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #171a35,
+                    #2b2050
+                );
+
+            color: white;
+
+            box-shadow:
+                0 25px 70px
+                rgba(26,25,65,.20);
+        }
+
+        .final-cta::before {
+            content: "";
+
+            position: absolute;
+
+            width: 300px;
+            height: 300px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(139,92,246,.18);
+
+            filter: blur(10px);
+
+            top: -180px;
+            left: -80px;
+        }
+
+        .final-cta h2 {
+            position: relative;
+
+            margin:
+                0
+                0
+                10px;
+
+            font-size:
+                clamp(28px,4vw,40px);
+        }
+
+        .final-cta p {
+            position: relative;
+
+            margin:
+                0
+                auto
+                22px;
+
+            max-width: 550px;
+
+            color:
+                rgba(255,255,255,.65);
+
+            font-size: 14px;
+        }
+
+        .final-cta .btn {
+            position: relative;
+
+            background: white;
+
+            color: #29245a;
+
+            box-shadow:
+                0 10px 25px
+                rgba(0,0,0,.15);
+        }
+
+
+        /* =========================================
+           MOBILE
+           ========================================= */
+
+        @media (max-width: 900px) {
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+
+                gap: 45px;
+            }
+
+            .hero {
+                padding-top: 55px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .feature-grid {
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+            .workflow {
+                grid-template-columns:
+                    repeat(3,1fr);
+
+                row-gap: 30px;
+            }
+
+            .workflow::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .hero {
+                padding:
+                    40px
+                    0
+                    30px;
+            }
+
+            .hero-description {
+                font-size: 15px;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+
+                letter-spacing:
+                    -1.8px;
+            }
+
+            .preview-metrics {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+            .trust-row {
+                grid-template-columns:
+                    1fr 1fr 1fr;
+
+                gap: 7px;
+            }
+
+            .feature-grid {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .workflow {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+            .landing-section {
+                padding:
+                    50px
+                    0;
+            }
+
+            .final-cta {
+                padding:
+                    48px
+                    20px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="page">
+<div class="landing">
 
-
-    <!-- ======================================
+    <!-- =========================================
          NAVIGATION
-    ======================================= -->
+         ========================================= -->
 
     <nav class="navbar">
 
@@ -38,10 +869,11 @@
                     🌱
                 </span>
 
-                Personal Growth
+                <span>
+                    GrowthOS
+                </span>
 
             </a>
-
 
             <div class="nav-links">
 
@@ -53,20 +885,19 @@
                     Check-in
                 </a>
 
-                <a href="/records">
-                    Records
-                </a>
-
                 <a href="/goals">
                     Goals
                 </a>
 
-                <a href="/prediction-history">
-                    ML History
+                <a href="/coach">
+                    AI Coach
                 </a>
 
-                <a href="/coach">
-                    Coach
+                <a
+                    href="/daily-checkin"
+                    class="btn btn-primary"
+                >
+                    Get Started →
                 </a>
 
             </div>
@@ -76,387 +907,592 @@
     </nav>
 
 
-    <!-- ======================================
+    <!-- =========================================
          HERO
-    ======================================= -->
+         ========================================= -->
 
-    <main class="container">
+    <main>
+
+        <section class="hero">
+
+            <div class="container">
+
+                <div class="hero-grid">
+
+                    <div>
+
+                        <div class="hero-badge">
+
+                            <span class="hero-badge-dot"></span>
+
+                            PERSONAL GROWTH INTELLIGENCE
+
+                        </div>
+
+                        <h1>
+
+                            Turn your daily life into
+
+                            <span>
+                                measurable growth.
+                            </span>
+
+                        </h1>
+
+                        <p class="hero-description">
+
+                            Track your habits, understand your
+                            patterns, predict what's next and
+                            get intelligent recommendations
+                            designed around your progress.
+
+                        </p>
+
+                        <div class="hero-actions">
+
+                            <a
+                                href="/daily-checkin"
+                                class="btn btn-primary"
+                            >
+                                📝 Start Today's Check-in
+                            </a>
+
+                            <a
+                                href="/dashboard"
+                                class="btn btn-secondary"
+                            >
+                                📊 Explore Dashboard
+                            </a>
+
+                        </div>
+
+                        <div class="hero-note">
+
+                            ✦ Track your progress. Understand yourself.
+                            Improve consistently.
+
+                        </div>
+
+                    </div>
 
 
-        <section
-            style="
-                padding:
-                85px 0 65px;
-            "
-        >
+                    <!-- Dashboard Preview -->
 
-            <div
-                class="card"
-                style="
-                    text-align:center;
-                    padding:60px 30px;
-                "
-            >
+                    <div class="preview-wrap">
+
+                        <div class="preview-glow"></div>
+
+                        <div class="dashboard-preview">
+
+                            <div class="preview-top">
+
+                                <div class="preview-title">
+                                    Growth Overview
+                                </div>
+
+                                <div class="preview-dots">
+
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+
+                                </div>
+
+                            </div>
 
 
-                <div
-                    style="
-                        font-size:65px;
-                        margin-bottom:15px;
-                    "
-                >
-                    🌱
+                            <div class="preview-score">
+
+                                <div class="preview-score-label">
+                                    Personal Growth Score
+                                </div>
+
+                                <div class="preview-score-value">
+                                    82
+                                    <small>/100</small>
+                                </div>
+
+                                <div class="preview-growth">
+                                    ↑ 8.4% this month
+                                </div>
+
+                            </div>
+
+
+                            <div class="preview-metrics">
+
+                                <div class="preview-metric">
+
+                                    <div class="preview-metric-top">
+                                        <span>📚 Study</span>
+                                        <span>88</span>
+                                    </div>
+
+                                    <div class="preview-metric-value">
+                                        Strong
+                                    </div>
+
+                                    <div class="mini-bar">
+                                        <span style="width:88%"></span>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="preview-metric">
+
+                                    <div class="preview-metric-top">
+                                        <span>🏃 Fitness</span>
+                                        <span>76</span>
+                                    </div>
+
+                                    <div class="preview-metric-value">
+                                        Good
+                                    </div>
+
+                                    <div class="mini-bar">
+                                        <span style="width:76%"></span>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="preview-metric">
+
+                                    <div class="preview-metric-top">
+                                        <span>😴 Sleep</span>
+                                        <span>69</span>
+                                    </div>
+
+                                    <div class="preview-metric-value">
+                                        Improve
+                                    </div>
+
+                                    <div class="mini-bar">
+                                        <span style="width:69%"></span>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="preview-metric">
+
+                                    <div class="preview-metric-top">
+                                        <span>🎯 Goals</span>
+                                        <span>78%</span>
+                                    </div>
+
+                                    <div class="preview-metric-value">
+                                        On Track
+                                    </div>
+
+                                    <div class="mini-bar">
+                                        <span style="width:78%"></span>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="trust-row">
+
+                                <div class="trust-item">
+
+                                    <div class="trust-number">
+                                        12
+                                    </div>
+
+                                    <div class="trust-label">
+                                        Day Streak
+                                    </div>
+
+                                </div>
+
+                                <div class="trust-item">
+
+                                    <div class="trust-number">
+                                        6
+                                    </div>
+
+                                    <div class="trust-label">
+                                        Active Goals
+                                    </div>
+
+                                </div>
+
+                                <div class="trust-item">
+
+                                    <div class="trust-number">
+                                        30d
+                                    </div>
+
+                                    <div class="trust-label">
+                                        Insights
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             FEATURES
+             ========================================= -->
+
+        <section class="landing-section">
+
+            <div class="container">
+
+                <div class="center-heading">
+
+                    <span class="eyebrow">
+                        ONE SYSTEM
+                    </span>
+
+                    <h2>
+                        Everything you need to understand
+                        your growth.
+                    </h2>
+
+                    <p>
+                        From everyday tracking to intelligent
+                        predictions and personalized coaching.
+                    </p>
+
                 </div>
 
 
-                <h1
-                    style="
-                        font-size:44px;
-                        margin:0 0 15px;
-                        letter-spacing:-1px;
-                    "
-                >
-                    Personal Growth System
-                </h1>
+                <div class="feature-grid">
+
+                    <div class="feature-card">
+
+                        <span class="feature-number">
+                            01
+                        </span>
+
+                        <div class="feature-icon">
+                            📝
+                        </div>
+
+                        <h3>
+                            Daily Tracking
+                        </h3>
+
+                        <p>
+                            Record study, exercise, sleep,
+                            water, screen time, reading,
+                            mood and energy.
+                        </p>
+
+                    </div>
 
 
-                <p
-                    style="
-                        max-width:650px;
-                        margin:0 auto;
-                        color:#6b7280;
-                        font-size:17px;
-                    "
-                >
-                    Track your daily habits,
-                    understand your patterns,
-                    set meaningful goals and use
-                    intelligent insights to improve
-                    consistently.
-                </p>
+                    <div class="feature-card">
+
+                        <span class="feature-number">
+                            02
+                        </span>
+
+                        <div class="feature-icon">
+                            📊
+                        </div>
+
+                        <h3>
+                            Personal Analytics
+                        </h3>
+
+                        <p>
+                            Discover trends, patterns and
+                            relationships across your daily
+                            activities.
+                        </p>
+
+                    </div>
 
 
-                <div
-                    style="
-                        display:flex;
-                        justify-content:center;
-                        gap:12px;
-                        flex-wrap:wrap;
-                        margin-top:30px;
-                    "
-                >
+                    <div class="feature-card">
+
+                        <span class="feature-number">
+                            03
+                        </span>
+
+                        <div class="feature-icon">
+                            🎯
+                        </div>
+
+                        <h3>
+                            Goal Tracking
+                        </h3>
+
+                        <p>
+                            Set meaningful goals, monitor
+                            progress and identify goals
+                            that need attention.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <span class="feature-number">
+                            04
+                        </span>
+
+                        <div class="feature-icon">
+                            🔮
+                        </div>
+
+                        <h3>
+                            ML Prediction
+                        </h3>
+
+                        <p>
+                            Use your historical activity
+                            to estimate expected study
+                            performance.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <span class="feature-number">
+                            05
+                        </span>
+
+                        <div class="feature-icon">
+                            🤖
+                        </div>
+
+                        <h3>
+                            AI Coach
+                        </h3>
+
+                        <p>
+                            Get personalized priorities,
+                            recommendations and practical
+                            next actions.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <span class="feature-number">
+                            06
+                        </span>
+
+                        <div class="feature-icon">
+                            🔥
+                        </div>
+
+                        <h3>
+                            Consistency
+                        </h3>
+
+                        <p>
+                            Build better routines through
+                            streaks, feedback and continuous
+                            improvement.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             WORKFLOW
+             ========================================= -->
+
+        <section class="landing-section">
+
+            <div class="container">
+
+                <div class="center-heading">
+
+                    <span class="eyebrow">
+                        THE GROWTH LOOP
+                    </span>
+
+                    <h2>
+                        From raw activity to meaningful action.
+                    </h2>
+
+                    <p>
+                        Your daily data becomes a continuous
+                        feedback loop for improvement.
+                    </p>
+
+                </div>
+
+
+                <div class="workflow">
+
+                    <div class="workflow-step">
+
+                        <div class="workflow-icon">
+                            📝
+                        </div>
+
+                        <h3>
+                            Track
+                        </h3>
+
+                        <p>
+                            Capture your day
+                        </p>
+
+                    </div>
+
+
+                    <div class="workflow-step">
+
+                        <div class="workflow-icon">
+                            📊
+                        </div>
+
+                        <h3>
+                            Analyze
+                        </h3>
+
+                        <p>
+                            Understand patterns
+                        </p>
+
+                    </div>
+
+
+                    <div class="workflow-step">
+
+                        <div class="workflow-icon">
+                            🔍
+                        </div>
+
+                        <h3>
+                            Discover
+                        </h3>
+
+                        <p>
+                            Find what matters
+                        </p>
+
+                    </div>
+
+
+                    <div class="workflow-step">
+
+                        <div class="workflow-icon">
+                            🔮
+                        </div>
+
+                        <h3>
+                            Predict
+                        </h3>
+
+                        <p>
+                            Look ahead
+                        </p>
+
+                    </div>
+
+
+                    <div class="workflow-step">
+
+                        <div class="workflow-icon">
+                            🚀
+                        </div>
+
+                        <h3>
+                            Improve
+                        </h3>
+
+                        <p>
+                            Take action
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             CTA
+             ========================================= -->
+
+        <section class="landing-section">
+
+            <div class="container">
+
+                <div class="final-cta">
+
+                    <h2>
+                        Your next improvement starts today.
+                    </h2>
+
+                    <p>
+                        Take two minutes to record your day
+                        and let GrowthOS turn your activity
+                        into useful insight.
+                    </p>
 
                     <a
                         href="/daily-checkin"
-                        class="btn btn-primary"
+                        class="btn"
                     >
-                        📝 Start Today's Check-in
-                    </a>
-
-
-                    <a
-                        href="/dashboard"
-                        class="btn btn-secondary"
-                    >
-                        📊 View Dashboard
+                        📝 Complete Today's Check-in →
                     </a>
 
                 </div>
 
-
             </div>
 
         </section>
-
-
-        <!-- ======================================
-             FEATURES
-        ======================================= -->
-
-        <section class="section">
-
-            <div class="section-title">
-
-                <h2>
-                    ✨ What You Can Do
-                </h2>
-
-            </div>
-
-
-            <div class="three-column">
-
-
-                <div class="card">
-
-                    <div class="stat-icon">
-                        📝
-                    </div>
-
-                    <h3>
-                        Daily Tracking
-                    </h3>
-
-                    <p class="stat-label">
-
-                        Record study, exercise,
-                        sleep, water, screen time,
-                        reading, mood and energy.
-
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="stat-icon">
-                        📊
-                    </div>
-
-                    <h3>
-                        Personal Analytics
-                    </h3>
-
-                    <p class="stat-label">
-
-                        Understand your habits,
-                        trends and overall growth
-                        performance.
-
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="stat-icon">
-                        🎯
-                    </div>
-
-                    <h3>
-                        Goal Tracking
-                    </h3>
-
-                    <p class="stat-label">
-
-                        Set daily or weekly goals
-                        and monitor your progress.
-
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="stat-icon">
-                        🧠
-                    </div>
-
-                    <h3>
-                        ML Prediction
-                    </h3>
-
-                    <p class="stat-label">
-
-                        Estimate your expected study
-                        hours using your tracked data.
-
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="stat-icon">
-                        🤖
-                    </div>
-
-                    <h3>
-                        Personal Coach
-                    </h3>
-
-                    <p class="stat-label">
-
-                        Receive personalized priorities,
-                        recommendations and actions.
-
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="stat-icon">
-                        🔥
-                    </div>
-
-                    <h3>
-                        Consistency
-                    </h3>
-
-                    <p class="stat-label">
-
-                        Build daily consistency and
-                        maintain your personal streak.
-
-                    </p>
-
-                </div>
-
-
-            </div>
-
-        </section>
-
-
-        <!-- ======================================
-             HOW IT WORKS
-        ======================================= -->
-
-        <section class="section">
-
-            <div class="card">
-
-                <div class="section-title">
-
-                    <h2>
-                        🔄 How It Works
-                    </h2>
-
-                </div>
-
-
-                <div class="three-column">
-
-
-                    <div class="insight">
-
-                        <div class="insight-title">
-                            1️⃣ Track
-                        </div>
-
-                        <div class="insight-text">
-
-                            Complete your daily
-                            check-in with your
-                            actual activities.
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="insight">
-
-                        <div class="insight-title">
-                            2️⃣ Analyze
-                        </div>
-
-                        <div class="insight-text">
-
-                            The system analyzes your
-                            habits, goals, trends and
-                            relationships.
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="insight">
-
-                        <div class="insight-title">
-                            3️⃣ Improve
-                        </div>
-
-                        <div class="insight-text">
-
-                            Use predictions and
-                            personalized recommendations
-                            to improve your routine.
-
-                        </div>
-
-                    </div>
-
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ======================================
-             CALL TO ACTION
-        ======================================= -->
-
-        <section class="section">
-
-            <div
-                class="card"
-                style="
-                    text-align:center;
-                    padding:45px 25px;
-                "
-            >
-
-                <h2>
-                    Ready to improve your day?
-                </h2>
-
-                <p
-                    style="
-                        color:#6b7280;
-                    "
-                >
-                    Start by recording today's
-                    activities.
-                </p>
-
-
-                <a
-                    href="/daily-checkin"
-                    class="btn btn-primary"
-                    style="
-                        margin-top:10px;
-                    "
-                >
-                    📝 Complete Check-in
-                </a>
-
-            </div>
-
-        </section>
-
 
     </main>
 
 
-    <!-- ======================================
+    <!-- =========================================
          FOOTER
-    ======================================= -->
+         ========================================= -->
 
     <footer class="footer">
 
         <strong>
-            Personal Growth System
+            🌱 GrowthOS
         </strong>
 
         <br>
 
-        Track • Analyze • Improve • Grow 🌱
+        Track • Analyze • Discover • Predict • Improve
 
     </footer>
-
 
 </div>
 
 </body>
-
 </html>
+```
+

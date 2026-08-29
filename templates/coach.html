@@ -1,27 +1,1118 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>Personal Growth Coach</title>
+    <title>AI Coach | GrowthOS</title>
 
     <link
         rel="stylesheet"
         href="{{ url_for('static', filename='style.css') }}"
     >
+
+    <style>
+
+        /* =====================================================
+           GROWTHOS AI COACH 2.0
+           Premium • Large • Readable • Responsive
+           ===================================================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f6f7fb;
+            color: #101828;
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+            font-size: 18px;
+        }
+
+        .coach-page {
+            padding-bottom: 80px;
+        }
+
+        /* =====================================================
+           HERO
+           ===================================================== */
+
+        .coach-hero {
+            position: relative;
+            overflow: hidden;
+
+            margin-top: 30px;
+            padding: 50px;
+
+            border-radius: 30px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #10152f 0%,
+                    #2c2359 52%,
+                    #66367d 100%
+                );
+
+            box-shadow:
+                0 25px 65px
+                rgba(30,25,75,.20);
+        }
+
+        .coach-hero::before {
+            content: "";
+
+            position: absolute;
+
+            width: 360px;
+            height: 360px;
+
+            right: -130px;
+            top: -190px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,.06);
+        }
+
+        .coach-hero::after {
+            content: "";
+
+            position: absolute;
+
+            width: 250px;
+            height: 250px;
+
+            right: 180px;
+            bottom: -190px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(196,181,253,.09);
+        }
+
+        .coach-hero-content {
+            position: relative;
+            z-index: 2;
+
+            max-width: 850px;
+        }
+
+        .coach-status {
+            display: inline-flex;
+
+            align-items: center;
+            gap: 9px;
+
+            padding: 11px 16px;
+
+            border:
+                1px solid
+                rgba(255,255,255,.16);
+
+            border-radius: 999px;
+
+            background:
+                rgba(255,255,255,.08);
+
+            color:
+                rgba(255,255,255,.9);
+
+            font-size: 13px;
+            font-weight: 900;
+
+            letter-spacing: 1px;
+        }
+
+        .coach-status::before {
+            content: "";
+
+            width: 9px;
+            height: 9px;
+
+            border-radius: 50%;
+
+            background: #86efac;
+
+            box-shadow:
+                0 0 14px
+                rgba(134,239,172,.8);
+        }
+
+        .coach-hero h1 {
+            margin:
+                24px 0 17px;
+
+            color: white;
+
+            font-size:
+                clamp(44px, 6vw, 68px);
+
+            line-height: 1.02;
+
+            letter-spacing: -2.7px;
+
+            font-weight: 900;
+        }
+
+        .coach-hero h1 span {
+            color: #c4b5fd;
+        }
+
+        .coach-hero-description {
+            max-width: 760px;
+
+            margin: 0;
+
+            color:
+                rgba(255,255,255,.74);
+
+            font-size: 20px;
+
+            line-height: 1.8;
+        }
+
+        .coach-powered {
+            display: inline-flex;
+
+            align-items: center;
+            gap: 9px;
+
+            margin-top: 27px;
+
+            padding:
+                12px 17px;
+
+            border:
+                1px solid
+                rgba(255,255,255,.13);
+
+            border-radius: 12px;
+
+            background:
+                rgba(255,255,255,.08);
+
+            color:
+                rgba(255,255,255,.84);
+
+            font-size: 14px;
+
+            font-weight: 750;
+        }
+
+
+        /* =====================================================
+           SECTION
+           ===================================================== */
+
+        .coach-section {
+            margin-top: 34px;
+        }
+
+        .coach-section-title {
+            margin-bottom: 20px;
+        }
+
+        .coach-section-title h2 {
+            margin: 0;
+
+            color: #101828;
+
+            font-size: 31px;
+
+            line-height: 1.25;
+
+            letter-spacing: -.8px;
+
+            font-weight: 900;
+        }
+
+        .coach-section-title p {
+            margin:
+                8px 0 0;
+
+            color: #667085;
+
+            font-size: 17px;
+
+            line-height: 1.65;
+        }
+
+
+        /* =====================================================
+           PERFORMANCE STATS
+           ===================================================== */
+
+        .coach-stats {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+
+            gap: 18px;
+        }
+
+        .coach-stat {
+            position: relative;
+
+            min-height: 190px;
+
+            overflow: hidden;
+
+            padding: 27px;
+
+            border:
+                1px solid #e4e7ec;
+
+            border-radius: 22px;
+
+            background: white;
+
+            box-shadow:
+                0 10px 30px
+                rgba(15,23,42,.055);
+
+            transition:
+                transform .2s ease,
+                box-shadow .2s ease;
+        }
+
+        .coach-stat:hover {
+            transform:
+                translateY(-4px);
+
+            box-shadow:
+                0 17px 40px
+                rgba(15,23,42,.09);
+        }
+
+        .coach-stat::after {
+            content: "";
+
+            position: absolute;
+
+            width: 110px;
+            height: 110px;
+
+            right: -35px;
+            bottom: -45px;
+
+            border-radius: 50%;
+
+            background: #f1efff;
+        }
+
+        .coach-stat-icon {
+            position: relative;
+            z-index: 2;
+
+            width: 54px;
+            height: 54px;
+
+            display: grid;
+            place-items: center;
+
+            margin-bottom: 20px;
+
+            border-radius: 16px;
+
+            background: #efeeff;
+
+            font-size: 25px;
+        }
+
+        .coach-stat-value {
+            position: relative;
+            z-index: 2;
+
+            color: #101828;
+
+            font-size: 42px;
+
+            line-height: 1.1;
+
+            font-weight: 900;
+        }
+
+        .coach-stat-label {
+            position: relative;
+            z-index: 2;
+
+            margin-top: 8px;
+
+            color: #667085;
+
+            font-size: 15px;
+
+            line-height: 1.4;
+
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           COACHING MESSAGES
+           ===================================================== */
+
+        .coach-message-grid {
+            display: grid;
+
+            grid-template-columns:
+                1.15fr .85fr;
+
+            gap: 18px;
+        }
+
+        .coach-message {
+            min-height: 260px;
+
+            padding: 30px;
+
+            border:
+                1px solid #e4e7ec;
+
+            border-radius: 22px;
+
+            background: white;
+
+            box-shadow:
+                0 10px 30px
+                rgba(15,23,42,.055);
+        }
+
+        .coach-message.priority {
+            color: white;
+
+            border: 0;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #635bff,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 15px 40px
+                rgba(99,91,255,.18);
+        }
+
+        .message-header {
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 23px;
+        }
+
+        .message-icon {
+            width: 53px;
+            height: 53px;
+
+            display: grid;
+            place-items: center;
+
+            flex-shrink: 0;
+
+            border-radius: 15px;
+
+            background: #efeeff;
+
+            font-size: 24px;
+        }
+
+        .priority .message-icon {
+            background:
+                rgba(255,255,255,.14);
+        }
+
+        .message-header h3 {
+            margin: 0;
+
+            color: #101828;
+
+            font-size: 23px;
+
+            line-height: 1.2;
+
+            font-weight: 900;
+        }
+
+        .priority .message-header h3 {
+            color: white;
+        }
+
+        .message-header p {
+            margin:
+                5px 0 0;
+
+            color: #98a2b3;
+
+            font-size: 14px;
+
+            line-height: 1.4;
+        }
+
+        .priority .message-header p {
+            color:
+                rgba(255,255,255,.66);
+        }
+
+        .message-body {
+            color: #475467;
+
+            font-size: 19px;
+
+            line-height: 1.85;
+
+            font-weight: 550;
+        }
+
+        .priority .message-body {
+            color:
+                rgba(255,255,255,.91);
+        }
+
+
+        /* =====================================================
+           SUMMARY
+           ===================================================== */
+
+        .action-card {
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 23px;
+
+            padding: 30px;
+
+            border:
+                1px solid #e4e7ec;
+
+            border-radius: 22px;
+
+            background: white;
+
+            box-shadow:
+                0 10px 30px
+                rgba(15,23,42,.05);
+        }
+
+        .action-number {
+            width: 72px;
+            height: 72px;
+
+            display: grid;
+            place-items: center;
+
+            flex-shrink: 0;
+
+            border-radius: 20px;
+
+            background: #efeeff;
+
+            font-size: 31px;
+        }
+
+        .action-card h3 {
+            margin:
+                0 0 8px;
+
+            color: #101828;
+
+            font-size: 23px;
+
+            font-weight: 900;
+        }
+
+        .action-card p {
+            margin: 0;
+
+            color: #667085;
+
+            font-size: 17px;
+
+            line-height: 1.85;
+        }
+
+
+        /* =====================================================
+           ANALYSIS GRID
+           ===================================================== */
+
+        .analysis-grid {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 18px;
+        }
+
+        .analysis-card {
+            padding: 30px;
+
+            border:
+                1px solid #e4e7ec;
+
+            border-radius: 22px;
+
+            background: white;
+
+            box-shadow:
+                0 10px 30px
+                rgba(15,23,42,.05);
+        }
+
+        .analysis-card-header {
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 22px;
+        }
+
+        .analysis-icon {
+            width: 53px;
+            height: 53px;
+
+            display: grid;
+            place-items: center;
+
+            flex-shrink: 0;
+
+            border-radius: 15px;
+
+            background: #efeeff;
+
+            font-size: 24px;
+        }
+
+        .analysis-card-header h3 {
+            margin: 0;
+
+            color: #101828;
+
+            font-size: 23px;
+
+            font-weight: 900;
+        }
+
+        .analysis-card-header p {
+            margin:
+                5px 0 0;
+
+            color: #98a2b3;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           INSIGHT BOX
+           ===================================================== */
+
+        .insight-box {
+            margin-bottom: 14px;
+
+            padding: 19px;
+
+            border-radius: 15px;
+
+            background: #f8f9fb;
+        }
+
+        .insight-box:last-child {
+            margin-bottom: 0;
+        }
+
+        .insight-label {
+            margin-bottom: 8px;
+
+            color: #344054;
+
+            font-size: 14px;
+
+            font-weight: 900;
+        }
+
+        .insight-content {
+            color: #667085;
+
+            font-size: 16px;
+
+            line-height: 1.8;
+        }
+
+
+        /* =====================================================
+           PREDICTION CARD
+           ===================================================== */
+
+        .prediction-card {
+            min-height: 100%;
+
+            padding: 31px;
+
+            border-radius: 22px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #141832,
+                    #30265a
+                );
+
+            box-shadow:
+                0 15px 40px
+                rgba(20,24,50,.15);
+        }
+
+        .prediction-header {
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 25px;
+        }
+
+        .prediction-icon {
+            width: 53px;
+            height: 53px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 15px;
+
+            background:
+                rgba(255,255,255,.1);
+
+            font-size: 24px;
+        }
+
+        .prediction-header h3 {
+            margin: 0;
+
+            color: white;
+
+            font-size: 23px;
+
+            font-weight: 900;
+        }
+
+        .prediction-header p {
+            margin:
+                5px 0 0;
+
+            color:
+                rgba(255,255,255,.55);
+
+            font-size: 14px;
+        }
+
+        .prediction-value {
+            color: #c4b5fd;
+
+            font-size: 68px;
+
+            line-height: 1;
+
+            font-weight: 900;
+
+            letter-spacing: -2px;
+        }
+
+        .prediction-unit {
+            margin-top: 11px;
+
+            color:
+                rgba(255,255,255,.62);
+
+            font-size: 16px;
+
+            line-height: 1.5;
+        }
+
+        .prediction-note {
+            margin-top: 25px;
+
+            padding: 17px;
+
+            border-radius: 13px;
+
+            background:
+                rgba(255,255,255,.07);
+
+            color:
+                rgba(255,255,255,.68);
+
+            font-size: 14px;
+
+            line-height: 1.75;
+        }
+
+
+        /* =====================================================
+           GOALS
+           ===================================================== */
+
+        .goals-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0,1fr));
+
+            gap: 18px;
+        }
+
+        .goal-coach-card {
+            padding: 27px;
+
+            border:
+                1px solid #e4e7ec;
+
+            border-radius: 21px;
+
+            background: white;
+
+            box-shadow:
+                0 9px 28px
+                rgba(15,23,42,.045);
+        }
+
+        .goal-coach-header {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 20px;
+        }
+
+        .goal-coach-name {
+            color: #101828;
+
+            font-size: 19px;
+
+            font-weight: 900;
+        }
+
+        .goal-status {
+            padding:
+                8px 12px;
+
+            border-radius: 999px;
+
+            background: #f2f4f7;
+
+            color: #667085;
+
+            font-size: 12px;
+
+            font-weight: 900;
+        }
+
+        .goal-percent {
+            margin-bottom: 11px;
+
+            color: #635bff;
+
+            font-size: 36px;
+
+            line-height: 1;
+
+            font-weight: 900;
+        }
+
+        .goal-progress-track {
+            height: 11px;
+
+            overflow: hidden;
+
+            border-radius: 999px;
+
+            background: #eef0f4;
+        }
+
+        .goal-progress-fill {
+            height: 100%;
+
+            border-radius: inherit;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #635bff,
+                    #8b5cf6
+                );
+
+            transition:
+                width .5s ease;
+        }
+
+        .goal-meta {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-top: 11px;
+
+            color: #98a2b3;
+
+            font-size: 14px;
+        }
+
+        .goal-recommendation {
+            margin-top: 18px;
+
+            padding: 16px;
+
+            border-radius: 13px;
+
+            background: #f8f9fb;
+
+            color: #667085;
+
+            font-size: 15px;
+
+            line-height: 1.75;
+        }
+
+
+        /* =====================================================
+           QUICK ACTIONS
+           ===================================================== */
+
+        .quick-actions {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 13px;
+
+            margin-top: 22px;
+        }
+
+        .quick-actions .btn {
+            min-height: 54px;
+
+            padding:
+                0 21px;
+
+            border-radius: 13px;
+
+            font-size: 16px;
+
+            font-weight: 900;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE TABLET
+           ===================================================== */
+
+        @media (max-width: 1050px) {
+
+            .coach-stats {
+                grid-template-columns:
+                    repeat(2, minmax(0,1fr));
+            }
+
+            .coach-message-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .analysis-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .goals-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        /* =====================================================
+           RESPONSIVE MOBILE
+           ===================================================== */
+
+        @media (max-width: 650px) {
+
+            .coach-page {
+                padding-bottom: 55px;
+            }
+
+            .coach-hero {
+                margin-top: 20px;
+
+                padding: 29px;
+
+                border-radius: 23px;
+            }
+
+            .coach-hero h1 {
+                font-size: 41px;
+
+                letter-spacing: -1.8px;
+            }
+
+            .coach-hero-description {
+                font-size: 17px;
+
+                line-height: 1.75;
+            }
+
+            .coach-powered {
+                font-size: 13px;
+            }
+
+            .coach-section {
+                margin-top: 27px;
+            }
+
+            .coach-section-title h2 {
+                font-size: 27px;
+            }
+
+            .coach-section-title p {
+                font-size: 16px;
+            }
+
+            .coach-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .coach-stat {
+                min-height: 165px;
+            }
+
+            .coach-stat-value {
+                font-size: 39px;
+            }
+
+            .coach-message {
+                padding: 24px;
+            }
+
+            .message-header h3 {
+                font-size: 21px;
+            }
+
+            .message-body {
+                font-size: 17px;
+            }
+
+            .action-card {
+                padding: 24px;
+
+                flex-direction: column;
+            }
+
+            .action-card p {
+                font-size: 16px;
+            }
+
+            .analysis-card,
+            .prediction-card {
+                padding: 24px;
+            }
+
+            .prediction-value {
+                font-size: 56px;
+            }
+
+            .goal-coach-card {
+                padding: 23px;
+            }
+
+            .quick-actions {
+                flex-direction: column;
+            }
+
+            .quick-actions .btn {
+                width: 100%;
+            }
+        }
+
+
+        /* =====================================================
+           SMALL PHONES
+           ===================================================== */
+
+        @media (max-width: 420px) {
+
+            .coach-hero {
+                padding: 24px;
+            }
+
+            .coach-hero h1 {
+                font-size: 36px;
+            }
+
+            .coach-hero-description {
+                font-size: 16px;
+            }
+
+            .coach-section-title h2 {
+                font-size: 24px;
+            }
+
+            .coach-stat {
+                padding: 23px;
+            }
+
+            .coach-stat-value {
+                font-size: 36px;
+            }
+
+            .prediction-value {
+                font-size: 50px;
+            }
+        }
+
+    </style>
+
 </head>
+
 
 <body>
 
 <div class="page">
 
-    <!-- NAVIGATION -->
+
+    <!-- =====================================================
+         NAVIGATION
+         ===================================================== -->
+
     <nav class="navbar">
 
         <div class="navbar-inner">
@@ -32,9 +1123,10 @@
                     🌱
                 </span>
 
-                Personal Growth
+                GrowthOS
 
             </a>
+
 
             <div class="nav-links">
 
@@ -55,11 +1147,11 @@
                 </a>
 
                 <a href="/prediction-history">
-                    ML History
+                    AI Predictions
                 </a>
 
                 <a href="/coach">
-                    Coach
+                    AI Coach
                 </a>
 
             </div>
@@ -69,148 +1161,264 @@
     </nav>
 
 
-    <main class="container">
+    <!-- =====================================================
+         MAIN
+         ===================================================== -->
 
-        <!-- HEADER -->
-
-        <div class="page-header">
-
-            <h1>
-                🤖 Personal Growth Coach
-            </h1>
-
-            <p>
-                Personalized guidance based on your
-                habits, goals and recent performance.
-            </p>
-
-        </div>
+    <main class="container coach-page">
 
 
-        <!-- STREAK -->
+        <!-- =====================================================
+             HERO
+             ===================================================== -->
 
-        <section class="section">
+        <section class="coach-hero">
 
-            <div class="stats-grid">
+            <div class="coach-hero-content">
 
-                <div class="stat-card">
+                <div class="coach-status">
+                    PERSONAL INTELLIGENCE
+                </div>
 
-                    <div class="stat-top">
 
-                        <div class="stat-icon">
-                            🔥
-                        </div>
+                <h1>
 
+                    Your personal
+                    <span>AI Coach.</span>
+
+                </h1>
+
+
+                <p class="coach-hero-description">
+
+                    Turn your daily activity into meaningful guidance.
+                    GrowthOS analyzes your habits, goals, consistency
+                    and performance to help you decide what to focus
+                    on next.
+
+                </p>
+
+
+                <div class="coach-powered">
+
+                    🤖
+
+                    Personalized from your GrowthOS data
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             PERFORMANCE
+             ===================================================== -->
+
+        <section class="coach-section">
+
+            <div class="coach-section-title">
+
+                <h2>
+                    📊 Your Performance Snapshot
+                </h2>
+
+                <p>
+                    The key numbers your AI coach is using.
+                </p>
+
+            </div>
+
+
+            <div class="coach-stats">
+
+
+                <div class="coach-stat">
+
+                    <div class="coach-stat-icon">
+                        🔥
                     </div>
 
-                    <div class="stat-value">
+                    <div class="coach-stat-value">
                         {{ current_streak }}
                     </div>
 
-                    <div class="stat-label">
+                    <div class="coach-stat-label">
                         Current Streak
                     </div>
 
                 </div>
 
 
-                <div class="stat-card">
+                <div class="coach-stat">
 
-                    <div class="stat-top">
-
-                        <div class="stat-icon">
-                            🏆
-                        </div>
-
+                    <div class="coach-stat-icon">
+                        🏆
                     </div>
 
-                    <div class="stat-value">
+                    <div class="coach-stat-value">
                         {{ best_streak }}
                     </div>
 
-                    <div class="stat-label">
+                    <div class="coach-stat-label">
                         Best Streak
                     </div>
 
                 </div>
 
 
-                <div class="stat-card">
+                <div class="coach-stat">
 
-                    <div class="stat-top">
-
-                        <div class="stat-icon">
-                            📅
-                        </div>
-
+                    <div class="coach-stat-icon">
+                        📅
                     </div>
 
-                    <div class="stat-value">
+                    <div class="coach-stat-value">
                         {{ check_in_days }}
                     </div>
 
-                    <div class="stat-label">
+                    <div class="coach-stat-label">
                         Check-in Days
                     </div>
 
                 </div>
 
 
-                <div class="stat-card">
+                <div class="coach-stat">
 
-                    <div class="stat-top">
-
-                        <div class="stat-icon">
-                            🎯
-                        </div>
-
+                    <div class="coach-stat-icon">
+                        🎯
                     </div>
 
-                    <div class="stat-value">
+                    <div class="coach-stat-value">
                         {{ goal_summary.achievement_score }}%
                     </div>
 
-                    <div class="stat-label">
+                    <div class="coach-stat-label">
                         Goal Achievement
                     </div>
 
                 </div>
 
+
             </div>
 
         </section>
 
 
-        <!-- TODAY'S PRIORITY -->
+        <!-- =====================================================
+             COACHING
+             ===================================================== -->
 
-        <section class="section">
+        <section class="coach-section">
 
-            <div class="coach-card priority-card">
+            <div class="coach-section-title">
 
-                <div class="coach-header">
+                <h2>
+                    🎯 What Your Coach Wants You To Know
+                </h2>
 
-                    <div class="coach-icon">
-                        🎯
-                    </div>
+                <p>
+                    Personalized guidance based on your recent behavior.
+                </p>
 
-                    <div>
+            </div>
 
-                        <h2 class="coach-title">
-                            Today's Priority
-                        </h2>
 
-                        <div class="priority-level">
-                            Personalized Focus
+            <div class="coach-message-grid">
+
+
+                <article class="coach-message priority">
+
+                    <div class="message-header">
+
+                        <div class="message-icon">
+                            🎯
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Today's Priority
+                            </h3>
+
+                            <p>
+                                Your most important focus
+                            </p>
+
                         </div>
 
                     </div>
 
+
+                    <div class="message-body">
+
+                        {{ coach_priority }}
+
+                    </div>
+
+                </article>
+
+
+                <article class="coach-message">
+
+                    <div class="message-header">
+
+                        <div class="message-icon">
+                            ⚡
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Today's Action
+                            </h3>
+
+                            <p>
+                                One practical step
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="message-body">
+
+                        {{ coach_action }}
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             SUMMARY
+             ===================================================== -->
+
+        <section class="coach-section">
+
+            <div class="action-card">
+
+                <div class="action-number">
+                    🧠
                 </div>
 
+                <div>
 
-                <div class="coach-text">
+                    <h3>
+                        Coach Analysis
+                    </h3>
 
-                    {{ coach_priority }}
+                    <p>
+                        {{ coach_summary }}
+                    </p>
 
                 </div>
 
@@ -219,85 +1427,38 @@
         </section>
 
 
-        <!-- ACTION -->
+        <!-- =====================================================
+             PREDICTION + GOALS
+             ===================================================== -->
 
-        <section class="section">
+        <section class="coach-section">
 
-            <div class="coach-card">
-
-                <div class="coach-header">
-
-                    <div class="coach-icon">
-                        ⚡
-                    </div>
-
-                    <div>
-
-                        <h2 class="coach-title">
-                            Today's Action
-                        </h2>
-
-                    </div>
-
-                </div>
+            <div class="analysis-grid">
 
 
-                <div class="coach-text">
+                <!-- STUDY PREDICTION -->
 
-                    {{ coach_action }}
+                <article class="prediction-card">
 
-                </div>
+                    <div class="prediction-header">
 
-            </div>
+                        <div class="prediction-icon">
+                            🔮
+                        </div>
 
-        </section>
+                        <div>
 
+                            <h3>
+                                Study Prediction
+                            </h3>
 
-        <!-- COACH SUMMARY -->
+                            <p>
+                                Machine-learning estimate
+                            </p>
 
-        <section class="section">
-
-            <div class="coach-card">
-
-                <div class="coach-header">
-
-                    <div class="coach-icon">
-                        🧠
-                    </div>
-
-                    <div>
-
-                        <h2 class="coach-title">
-                            Coach Analysis
-                        </h2>
+                        </div>
 
                     </div>
-
-                </div>
-
-
-                <div class="coach-text">
-
-                    {{ coach_summary }}
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ML PREDICTION -->
-
-        <section class="section">
-
-            <div class="two-column">
-
-                <div class="card prediction-card">
-
-                    <h2>
-                        🧠 Study Prediction
-                    </h2>
 
 
                     {% if predicted_study_hours is not none %}
@@ -312,42 +1473,68 @@
 
                         </div>
 
-                        <div class="prediction-unit">
 
+                        <div class="prediction-unit">
                             predicted study hours
+                        </div>
+
+
+                        <div class="prediction-note">
+
+                            🤖
+
+                            This estimate is generated from your
+                            tracked activity and trained study
+                            prediction model.
 
                         </div>
 
                     {% else %}
 
-                        <div class="empty-state">
+                        <div class="prediction-unit">
 
-                            More activity data is
-                            required for prediction.
+                            More activity data is required before
+                            a prediction can be generated.
 
                         </div>
 
                     {% endif %}
 
-                </div>
+                </article>
 
 
-                <!-- GOAL SUMMARY -->
+                <!-- GOAL OVERVIEW -->
 
-                <div class="card">
+                <article class="analysis-card">
 
-                    <h2>
-                        🎯 Goal Overview
-                    </h2>
+                    <div class="analysis-card-header">
+
+                        <div class="analysis-icon">
+                            🎯
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Goal Overview
+                            </h3>
+
+                            <p>
+                                Current goal performance
+                            </p>
+
+                        </div>
+
+                    </div>
 
 
-                    <div class="insight">
+                    <div class="insight-box">
 
-                        <div class="insight-title">
+                        <div class="insight-label">
                             Overall Achievement
                         </div>
 
-                        <div class="insight-text">
+                        <div class="insight-content">
 
                             {{ goal_summary.achievement_score }}%
 
@@ -360,13 +1547,13 @@
                     </div>
 
 
-                    <div class="insight">
+                    <div class="insight-box">
 
-                        <div class="insight-title">
+                        <div class="insight-label">
                             Average Progress
                         </div>
 
-                        <div class="insight-text">
+                        <div class="insight-content">
 
                             {{ goal_summary.average_progress }}%
 
@@ -375,13 +1562,13 @@
                     </div>
 
 
-                    <div class="insight">
+                    <div class="insight-box">
 
-                        <div class="insight-title">
+                        <div class="insight-label">
                             Goals On Track
                         </div>
 
-                        <div class="insight-text">
+                        <div class="insight-content">
 
                             {{ goal_summary.on_track }}
 
@@ -389,167 +1576,221 @@
 
                     </div>
 
-                </div>
+                </article>
+
 
             </div>
 
         </section>
 
 
-        <!-- GOALS -->
+        <!-- =====================================================
+             GOALS
+             ===================================================== -->
 
-        <section class="section">
+        <section class="coach-section">
 
-            <div class="section-title">
+            <div class="coach-section-title">
 
                 <h2>
-                    🎯 Your Goals
+                    🎯 Goals Your Coach Is Watching
                 </h2>
 
-                <a
-                    href="/goals"
-                    class="btn btn-secondary"
-                >
-                    Manage Goals
-                </a>
+                <p>
+                    Keep your targets visible and actionable.
+                </p>
 
             </div>
 
 
             {% if goals %}
 
-                <div class="goal-grid">
-
-                    {% for goal in goals %}
-
-                        <div class="goal-card">
-
-                            <div class="goal-header">
-
-                                <div class="goal-name">
-
-                                    {{ goal.status_icon }}
-
-                                    {{ goal.goal_type|capitalize }}
-
-                                </div>
-
-                                <div class="goal-status">
-
-                                    {{ goal.status }}
-
-                                </div>
-
-                            </div>
+            <div class="goals-grid">
 
 
-                            <div class="goal-progress">
+                {% for goal in goals %}
 
-                                {{ goal.progress }}%
-
-                            </div>
+                <article class="goal-coach-card">
 
 
-                            <div class="progress-bar">
+                    <div class="goal-coach-header">
 
-                                <div
-                                    class="progress"
-                                    style="
-                                        width:
-                                        {{ goal.progress }}%;
-                                    "
-                                ></div>
+                        <div class="goal-coach-name">
 
-                            </div>
+                            {{ goal.status_icon }}
 
-
-                            <div class="goal-meta">
-
-                                <span>
-
-                                    Current:
-                                    {{ goal.current_value }}
-
-                                </span>
-
-                                <span>
-
-                                    Target:
-                                    {{ goal.target_value }}
-
-                                </span>
-
-                            </div>
-
-
-                            <div class="goal-recommendation">
-
-                                {{ goal.recommendation }}
-
-                            </div>
+                            {{ goal.goal_type|capitalize }}
 
                         </div>
 
-                    {% endfor %}
 
-                </div>
+                        <div class="goal-status">
+
+                            {{ goal.status }}
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="goal-percent">
+
+                        {{ goal.progress }}%
+
+                    </div>
+
+
+                    <div class="goal-progress-track">
+
+                        <div
+                            class="goal-progress-fill"
+                            style="width: {{ goal.progress }}%;"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="goal-meta">
+
+                        <span>
+                            Current:
+                            {{ goal.current_value }}
+                        </span>
+
+                        <span>
+                            Target:
+                            {{ goal.target_value }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="goal-recommendation">
+
+                        💡
+
+                        {{ goal.recommendation }}
+
+                    </div>
+
+
+                </article>
+
+                {% endfor %}
+
+
+            </div>
 
             {% else %}
 
-                <div class="card empty-state">
+            <div class="analysis-card">
 
-                    <div class="empty-icon">
+                <div
+                    style="
+                        text-align:center;
+                        padding:35px 20px;
+                    "
+                >
+
+                    <div
+                        style="
+                            font-size:48px;
+                            margin-bottom:12px;
+                        "
+                    >
                         🎯
                     </div>
 
-                    <h3>
-                        No goals created yet
+
+                    <h3
+                        style="
+                            font-size:25px;
+                            margin:0 0 10px;
+                        "
+                    >
+                        No goals yet
                     </h3>
 
-                    <p>
-                        Create a goal to receive
-                        personalized coaching.
+
+                    <p
+                        style="
+                            font-size:17px;
+                            color:#667085;
+                            line-height:1.7;
+                            margin-bottom:22px;
+                        "
+                    >
+                        Create a goal and your AI coach will
+                        provide more targeted guidance.
                     </p>
+
 
                     <a
                         href="/goals"
                         class="btn btn-primary"
                     >
-                        Create Goal
+                        Create Your First Goal
                     </a>
 
                 </div>
+
+            </div>
 
             {% endif %}
 
         </section>
 
 
-        <!-- GENERAL INSIGHTS -->
+        <!-- =====================================================
+             PERSONAL INSIGHTS
+             ===================================================== -->
 
-        <section class="section">
+        <section class="coach-section">
 
-            <div class="section-title">
+            <div class="coach-section-title">
 
                 <h2>
                     💡 Personal Insights
                 </h2>
 
+                <p>
+                    Signals generated from your progress.
+                </p>
+
             </div>
 
 
-            <div class="two-column">
+            <div class="analysis-grid">
 
 
-                <div class="card">
+                <!-- POSITIVE -->
 
-                    <div class="insight">
+                <article class="analysis-card">
 
-                        <div class="insight-title">
-                            🌟 Positive Insight
+                    <div class="analysis-card-header">
+
+                        <div class="analysis-icon">
+                            🌟
                         </div>
 
-                        <div class="insight-text">
+                        <div>
+
+                            <h3>
+                                Positive Signal
+                            </h3>
+
+                            <p>
+                                Something going well
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="insight-box">
+
+                        <div class="insight-content">
 
                             {{ positive_insight }}
 
@@ -558,47 +1799,13 @@
                     </div>
 
 
-                    <div class="insight">
+                    <div class="insight-box">
 
-                        <div class="insight-title">
-                            ⚠️ Warning
-                        </div>
-
-                        <div class="insight-text">
-
-                            {{ warning_insight }}
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="insight">
-
-                        <div class="insight-title">
-                            💡 Recommendation
-                        </div>
-
-                        <div class="insight-text">
-
-                            {{ recommendation }}
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="insight">
-
-                        <div class="insight-title">
+                        <div class="insight-label">
                             🎯 Daily Focus
                         </div>
 
-                        <div class="insight-text">
+                        <div class="insight-content">
 
                             {{ daily_focus }}
 
@@ -606,7 +1813,60 @@
 
                     </div>
 
-                </div>
+                </article>
+
+
+                <!-- WARNING -->
+
+                <article class="analysis-card">
+
+                    <div class="analysis-card-header">
+
+                        <div class="analysis-icon">
+                            ⚠️
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Areas To Improve
+                            </h3>
+
+                            <p>
+                                Signals worth paying attention to
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="insight-box">
+
+                        <div class="insight-content">
+
+                            {{ warning_insight }}
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="insight-box">
+
+                        <div class="insight-label">
+                            💡 Recommendation
+                        </div>
+
+                        <div class="insight-content">
+
+                            {{ recommendation }}
+
+                        </div>
+
+                    </div>
+
+                </article>
 
 
             </div>
@@ -614,55 +1874,65 @@
         </section>
 
 
-        <!-- QUICK ACTIONS -->
+        <!-- =====================================================
+             ACTIONS
+             ===================================================== -->
 
-        <section class="section">
+        <section class="coach-section">
 
-            <div class="card">
+            <div class="coach-section-title">
 
-                <div class="section-title">
+                <h2>
+                    ⚡ Take Action
+                </h2>
 
-                    <h2>
-                        ⚡ Quick Actions
-                    </h2>
+                <p>
+                    Turn today's coaching into progress.
+                </p>
 
-                </div>
-
-
-                <div class="nav-links">
-
-                    <a
-                        href="/daily-checkin"
-                        class="btn btn-primary"
-                    >
-                        ➕ Check-in
-                    </a>
+            </div>
 
 
-                    <a
-                        href="/dashboard"
-                        class="btn btn-secondary"
-                    >
-                        📊 Dashboard
-                    </a>
+            <div class="quick-actions">
+
+                <a
+                    href="/daily-checkin"
+                    class="btn btn-primary"
+                >
+                    📝 Complete Check-in
+                </a>
 
 
-                    <a
-                        href="/goals"
-                        class="btn btn-secondary"
-                    >
-                        🎯 Goals
-                    </a>
+                <a
+                    href="/dashboard"
+                    class="btn btn-secondary"
+                >
+                    📊 Dashboard
+                </a>
 
 
-                    <a
-                        href="/records"
-                        class="btn btn-secondary"
-                    >
-                        📋 Records
-                    </a>
+                <a
+                    href="/goals"
+                    class="btn btn-secondary"
+                >
+                    🎯 Goals
+                </a>
 
-                </div>
+
+                <a
+                    href="/records"
+                    class="btn btn-secondary"
+                >
+                    📋 Records
+                </a>
+
+
+                <a
+                    href="/prediction-history"
+                    class="btn btn-secondary"
+                >
+                    🔮 AI Predictions
+                </a>
 
             </div>
 
@@ -672,13 +1942,19 @@
     </main>
 
 
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
     <footer class="footer">
 
-        Personal Growth System
+        <strong>
+            🌱 GrowthOS
+        </strong>
 
         <br>
 
-        Your data. Your habits. Your growth. 🌱
+        Your data • Your habits • Your intelligence • Your growth
 
     </footer>
 
@@ -688,3 +1964,4 @@
 </body>
 
 </html>
+```

@@ -1,21 +1,573 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <title>Daily Check-in | GrowthOS</title>
 
-    <title>Daily Check-in | Personal Growth</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='style.css') }}"
-    >
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f6f7fb;
+            color: #111827;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+        }
+
+        .checkin-page {
+            padding-bottom: 80px;
+        }
+
+        /* HERO */
+
+        .checkin-hero {
+            margin-top: 30px;
+            padding: 42px;
+            border-radius: 28px;
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #11152f,
+                    #30265a,
+                    #693f88
+                );
+
+            box-shadow:
+                0 20px 50px
+                rgba(30,25,75,.17);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 9px 14px;
+
+            border-radius: 999px;
+
+            background:
+                rgba(255,255,255,.1);
+
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .8px;
+        }
+
+        .checkin-hero h1 {
+            margin: 18px 0 10px;
+
+            font-size: 52px;
+            line-height: 1.08;
+            letter-spacing: -1.5px;
+            font-weight: 900;
+        }
+
+        .checkin-hero h1 span {
+            color: #c4b5fd;
+        }
+
+        .checkin-hero p {
+            max-width: 720px;
+
+            margin: 0;
+
+            color:
+                rgba(255,255,255,.72);
+
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        /* FORM */
+
+        .checkin-form {
+            margin-top: 28px;
+        }
+
+        .section-card {
+            margin-bottom: 20px;
+
+            padding: 28px;
+
+            background: white;
+
+            border:
+                1px solid #e4e7ec;
+
+            border-radius: 22px;
+
+            box-shadow:
+                0 8px 28px
+                rgba(15,23,42,.045);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            margin-bottom: 24px;
+        }
+
+        .section-icon {
+            width: 52px;
+            height: 52px;
+
+            flex-shrink: 0;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 15px;
+
+            background: #efeeff;
+
+            font-size: 24px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        .section-heading p {
+            margin: 5px 0 0;
+
+            color: #667085;
+
+            font-size: 14px;
+        }
+
+        /* GRID */
+
+        .field-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 18px;
+        }
+
+        .field {
+            padding: 21px;
+
+            border:
+                1px solid #eaecf0;
+
+            border-radius: 17px;
+
+            background: #fafbfc;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            display: block;
+
+            margin-bottom: 9px;
+
+            color: #344054;
+
+            font-size: 15px;
+
+            font-weight: 800;
+        }
+
+        .field-help {
+            margin-bottom: 11px;
+
+            color: #98a2b3;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+
+            min-height: 52px;
+
+            padding:
+                12px
+                15px;
+
+            border:
+                1px solid #d0d5dd;
+
+            border-radius: 12px;
+
+            background: white;
+
+            color: #101828;
+
+            font-family: inherit;
+
+            font-size: 17px;
+
+            outline: none;
+
+            transition:
+                border-color .15s ease,
+                box-shadow .15s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #635bff;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(99,91,255,.1);
+        }
+
+        textarea {
+            min-height: 130px;
+
+            resize: vertical;
+
+            line-height: 1.6;
+        }
+
+        /* RANGE */
+
+        .range-wrapper {
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+        input[type="range"] {
+            min-height: auto;
+
+            padding: 0;
+
+            border: none;
+
+            box-shadow: none;
+
+            accent-color: #635bff;
+        }
+
+        .range-value {
+            min-width: 52px;
+
+            padding: 9px 12px;
+
+            text-align: center;
+
+            border-radius: 10px;
+
+            background: #efeeff;
+
+            color: #5146c7;
+
+            font-size: 16px;
+
+            font-weight: 900;
+        }
+
+        /* MOOD */
+
+        .mood-options {
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, 1fr);
+
+            gap: 9px;
+        }
+
+        .mood-option {
+            position: relative;
+        }
+
+        .mood-option input {
+            position: absolute;
+
+            opacity: 0;
+
+            pointer-events: none;
+        }
+
+        .mood-option label {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-height: 62px;
+
+            padding: 10px;
+
+            border:
+                1px solid #e4e7ec;
+
+            border-radius: 14px;
+
+            background: white;
+
+            cursor: pointer;
+
+            font-size: 27px;
+
+            transition:
+                transform .15s ease,
+                border-color .15s ease,
+                background .15s ease;
+        }
+
+        .mood-option label:hover {
+            transform: translateY(-2px);
+        }
+
+        .mood-option input:checked + label {
+            border-color: #635bff;
+
+            background: #efeeff;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(99,91,255,.08);
+        }
+
+        /* CHECKBOX */
+
+        .habit-checks {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 12px;
+        }
+
+        .check-item {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 15px;
+
+            border:
+                1px solid #eaecf0;
+
+            border-radius: 13px;
+
+            background: #fafbfc;
+
+            cursor: pointer;
+
+            font-size: 15px;
+
+            font-weight: 700;
+        }
+
+        .check-item input {
+            width: 20px;
+            height: 20px;
+
+            min-height: auto;
+
+            accent-color: #635bff;
+        }
+
+        /* SUBMIT */
+
+        .submit-card {
+            padding: 28px;
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #171a38,
+                    #30265a
+                );
+
+            box-shadow:
+                0 15px 40px
+                rgba(30,25,75,.14);
+        }
+
+        .submit-content {
+            display: flex;
+
+            align-items: center;
+
+            justify-content:
+                space-between;
+
+            gap: 20px;
+        }
+
+        .submit-content h2 {
+            margin: 0;
+
+            color: white;
+
+            font-size: 23px;
+
+            font-weight: 900;
+        }
+
+        .submit-content p {
+            margin: 7px 0 0;
+
+            color:
+                rgba(255,255,255,.6);
+
+            font-size: 14px;
+        }
+
+        .submit-button {
+            min-height: 56px;
+
+            padding:
+                0 25px;
+
+            border: none;
+
+            border-radius: 13px;
+
+            background: white;
+
+            color: #4338ca;
+
+            cursor: pointer;
+
+            font-size: 16px;
+
+            font-weight: 900;
+
+            white-space: nowrap;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-1px);
+        }
+
+        /* NOTE */
+
+        .tip-box {
+            margin-top: 18px;
+
+            padding: 17px 19px;
+
+            border-radius: 14px;
+
+            background: #f5f3ff;
+
+            border:
+                1px solid #e8e4ff;
+
+            color: #5b5575;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 800px) {
+
+            .checkin-hero {
+                padding: 30px;
+            }
+
+            .checkin-hero h1 {
+                font-size: 42px;
+            }
+
+            .field-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .mood-options {
+                grid-template-columns:
+                    repeat(5, 1fr);
+            }
+
+            .submit-content {
+                align-items:
+                    flex-start;
+
+                flex-direction:
+                    column;
+            }
+
+            .submit-button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            .checkin-hero {
+                padding: 24px;
+
+                border-radius: 21px;
+            }
+
+            .checkin-hero h1 {
+                font-size: 36px;
+            }
+
+            .checkin-hero p {
+                font-size: 16px;
+            }
+
+            .section-card {
+                padding: 20px;
+            }
+
+            .section-heading h2 {
+                font-size: 21px;
+            }
+
+            .habit-checks {
+                grid-template-columns: 1fr;
+            }
+
+            .mood-option label {
+                min-height: 54px;
+
+                font-size: 22px;
+            }
+        }
+
+    </style>
 
 </head>
 
@@ -25,9 +577,7 @@
 <div class="page">
 
 
-    <!-- ======================================
-         NAVIGATION
-    ======================================= -->
+    <!-- NAVIGATION -->
 
     <nav class="navbar">
 
@@ -39,10 +589,9 @@
                     🌱
                 </span>
 
-                Personal Growth
+                GrowthOS
 
             </a>
-
 
             <div class="nav-links">
 
@@ -63,11 +612,11 @@
                 </a>
 
                 <a href="/prediction-history">
-                    ML History
+                    AI Predictions
                 </a>
 
                 <a href="/coach">
-                    Coach
+                    AI Coach
                 </a>
 
             </div>
@@ -77,70 +626,129 @@
     </nav>
 
 
-    <!-- ======================================
-         MAIN
-    ======================================= -->
-
-    <main class="container">
+    <main class="container checkin-page">
 
 
-        <!-- HEADER -->
+        <!-- HERO -->
 
-        <div class="page-header">
+        <section class="checkin-hero">
+
+            <div class="hero-badge">
+
+                📝 DAILY GROWTH CHECK-IN
+
+            </div>
+
 
             <h1>
-                📝 Daily Check-in
+
+                How was your
+                <span>day?</span>
+
             </h1>
 
+
             <p>
-                Record today's habits and build
-                a better picture of your growth.
+
+                Capture what happened today.
+                Your data helps GrowthOS understand
+                your habits, identify patterns and
+                generate better recommendations.
+
             </p>
 
-        </div>
+        </section>
 
 
-        <!-- ======================================
-             FORM
-        ======================================= -->
+        <!-- FORM -->
 
-        <div class="form-card">
-
-
-            <form
-                method="POST"
-                action="/daily-checkin"
-            >
+        <form
+            method="POST"
+            action="{{ url_for('daily_checkin') }}"
+            class="checkin-form"
+        >
 
 
-                <div class="form-grid">
+            <!-- DATE -->
 
+            <section class="section-card">
 
-                    <!-- DATE -->
+                <div class="section-heading">
 
-                    <div class="form-group">
+                    <div class="section-icon">
+                        📅
+                    </div>
 
-                        <label for="date">
-                            📅 Date
-                        </label>
+                    <div>
 
-                        <input
-                            type="date"
-                            id="date"
-                            name="date"
-                            required
-                        >
+                        <h2>
+                            Check-in Date
+                        </h2>
+
+                        <p>
+                            Which day are you recording?
+                        </p>
 
                     </div>
 
+                </div>
 
-                    <!-- STUDY -->
 
-                    <div class="form-group">
+                <div class="field">
+
+                    <label for="date">
+                        Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        name="date"
+                        value="{{ record.date if record else '' }}"
+                        required
+                    >
+
+                </div>
+
+            </section>
+
+
+            <!-- STUDY -->
+
+            <section class="section-card">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+                        📚
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Learning & Productivity
+                        </h2>
+
+                        <p>
+                            Track how much focused learning you completed.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="field-grid">
+
+                    <div class="field">
 
                         <label for="study_hours">
                             📚 Study Hours
                         </label>
+
+                        <div class="field-help">
+                            Total focused study time today.
+                        </div>
 
                         <input
                             type="number"
@@ -149,108 +757,23 @@
                             min="0"
                             max="24"
                             step="0.1"
-                            placeholder="Example: 4.5"
+                            value="{{ record.study_hours if record else '' }}"
+                            placeholder="Example: 3.5"
                             required
                         >
 
                     </div>
 
 
-                    <!-- EXERCISE -->
-
-                    <div class="form-group">
-
-                        <label for="exercise_minutes">
-                            🏋️ Exercise Minutes
-                        </label>
-
-                        <input
-                            type="number"
-                            id="exercise_minutes"
-                            name="exercise_minutes"
-                            min="0"
-                            max="1440"
-                            step="1"
-                            placeholder="Example: 30"
-                            required
-                        >
-
-                    </div>
-
-
-                    <!-- WATER -->
-
-                    <div class="form-group">
-
-                        <label for="water_glasses">
-                            💧 Water Glasses
-                        </label>
-
-                        <input
-                            type="number"
-                            id="water_glasses"
-                            name="water_glasses"
-                            min="0"
-                            max="50"
-                            step="1"
-                            placeholder="Example: 8"
-                            required
-                        >
-
-                    </div>
-
-
-                    <!-- SLEEP -->
-
-                    <div class="form-group">
-
-                        <label for="sleep_hours">
-                            😴 Sleep Hours
-                        </label>
-
-                        <input
-                            type="number"
-                            id="sleep_hours"
-                            name="sleep_hours"
-                            min="0"
-                            max="24"
-                            step="0.1"
-                            placeholder="Example: 7.5"
-                            required
-                        >
-
-                    </div>
-
-
-                    <!-- SCREEN -->
-
-                    <div class="form-group">
-
-                        <label for="screen_time_hours">
-                            📱 Screen Time Hours
-                        </label>
-
-                        <input
-                            type="number"
-                            id="screen_time_hours"
-                            name="screen_time_hours"
-                            min="0"
-                            max="24"
-                            step="0.1"
-                            placeholder="Example: 4"
-                            required
-                        >
-
-                    </div>
-
-
-                    <!-- READING -->
-
-                    <div class="form-group">
+                    <div class="field">
 
                         <label for="reading_minutes">
                             📖 Reading Minutes
                         </label>
+
+                        <div class="field-help">
+                            Time spent reading books or learning material.
+                        </div>
 
                         <input
                             type="number"
@@ -259,379 +782,396 @@
                             min="0"
                             max="1440"
                             step="1"
+                            value="{{ record.reading_minutes if record else '' }}"
                             placeholder="Example: 30"
-                            required
                         >
 
                     </div>
 
+                </div>
 
-                    <!-- MOOD -->
+            </section>
 
-                    <div class="form-group">
 
-                        <label for="mood">
-                            😊 Mood
+            <!-- FITNESS -->
+
+            <section class="section-card">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+                        🏃
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Health & Fitness
+                        </h2>
+
+                        <p>
+                            Record the activities that support your physical health.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="field-grid">
+
+                    <div class="field">
+
+                        <label for="exercise_minutes">
+                            🏃 Exercise Minutes
                         </label>
 
-                        <select
-                            id="mood"
-                            name="mood"
-                            required
+                        <div class="field-help">
+                            Walking, gym, running, sports or other exercise.
+                        </div>
+
+                        <input
+                            type="number"
+                            id="exercise_minutes"
+                            name="exercise_minutes"
+                            min="0"
+                            max="1440"
+                            step="1"
+                            value="{{ record.exercise_minutes if record else '' }}"
+                            placeholder="Example: 45"
                         >
-
-                            <option value="">
-                                Select mood
-                            </option>
-
-                            <option value="1">
-                                1 — Very Low
-                            </option>
-
-                            <option value="2">
-                                2 — Low
-                            </option>
-
-                            <option value="3">
-                                3 — Below Average
-                            </option>
-
-                            <option value="4">
-                                4 — Slightly Low
-                            </option>
-
-                            <option value="5">
-                                5 — Neutral
-                            </option>
-
-                            <option value="6">
-                                6 — Slightly Good
-                            </option>
-
-                            <option value="7">
-                                7 — Good
-                            </option>
-
-                            <option value="8">
-                                8 — Very Good
-                            </option>
-
-                            <option value="9">
-                                9 — Excellent
-                            </option>
-
-                            <option value="10">
-                                10 — Outstanding
-                            </option>
-
-                        </select>
 
                     </div>
 
 
-                    <!-- ENERGY -->
+                    <div class="field">
 
-                    <div class="form-group">
+                        <label for="water_liters">
+                            💧 Water Intake
+                        </label>
+
+                        <div class="field-help">
+                            Approximate litres of water consumed today.
+                        </div>
+
+                        <input
+                            type="number"
+                            id="water_liters"
+                            name="water_liters"
+                            min="0"
+                            max="20"
+                            step="0.1"
+                            value="{{ record.water_liters if record else '' }}"
+                            placeholder="Example: 2.5"
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="sleep_hours">
+                            😴 Sleep Hours
+                        </label>
+
+                        <div class="field-help">
+                            Total sleep you got last night.
+                        </div>
+
+                        <input
+                            type="number"
+                            id="sleep_hours"
+                            name="sleep_hours"
+                            min="0"
+                            max="24"
+                            step="0.1"
+                            value="{{ record.sleep_hours if record else '' }}"
+                            placeholder="Example: 7.5"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DIGITAL HABITS -->
+
+            <section class="section-card">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+                        📱
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Digital Habits
+                        </h2>
+
+                        <p>
+                            Understand how technology affected your day.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="field-grid">
+
+                    <div class="field">
+
+                        <label for="screen_time">
+                            📱 Screen Time
+                        </label>
+
+                        <div class="field-help">
+                            Total non-essential screen time in hours.
+                        </div>
+
+                        <input
+                            type="number"
+                            id="screen_time"
+                            name="screen_time"
+                            min="0"
+                            max="24"
+                            step="0.1"
+                            value="{{ record.screen_time if record else '' }}"
+                            placeholder="Example: 4.5"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="tip-box">
+
+                    💡 <strong>Tip:</strong>
+                    Tracking screen time helps GrowthOS discover
+                    relationships between digital habits, sleep,
+                    energy and productivity.
+
+                </div>
+
+            </section>
+
+
+            <!-- MOOD -->
+
+            <section class="section-card">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+                        😊
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Mood & Energy
+                        </h2>
+
+                        <p>
+                            How did you feel today?
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="field-grid">
+
+
+                    <div class="field">
 
                         <label for="energy">
                             ⚡ Energy Level
                         </label>
 
-                        <select
-                            id="energy"
-                            name="energy"
-                            required
-                        >
+                        <div class="field-help">
+                            Rate your overall energy from 1 to 10.
+                        </div>
 
-                            <option value="">
-                                Select energy
-                            </option>
+                        <div class="range-wrapper">
 
-                            <option value="1">
-                                1 — Very Low
-                            </option>
+                            <input
+                                type="range"
+                                id="energy"
+                                name="energy"
+                                min="1"
+                                max="10"
+                                value="{{ record.energy if record else 5 }}"
+                                oninput="energyValue.textContent=this.value"
+                            >
 
-                            <option value="2">
-                                2 — Low
-                            </option>
+                            <div
+                                class="range-value"
+                                id="energyValue"
+                            >
+                                {{ record.energy if record else 5 }}
+                            </div>
 
-                            <option value="3">
-                                3 — Below Average
-                            </option>
-
-                            <option value="4">
-                                4 — Slightly Low
-                            </option>
-
-                            <option value="5">
-                                5 — Neutral
-                            </option>
-
-                            <option value="6">
-                                6 — Slightly Good
-                            </option>
-
-                            <option value="7">
-                                7 — Good
-                            </option>
-
-                            <option value="8">
-                                8 — Very Good
-                            </option>
-
-                            <option value="9">
-                                9 — Excellent
-                            </option>
-
-                            <option value="10">
-                                10 — Outstanding
-                            </option>
-
-                        </select>
+                        </div>
 
                     </div>
 
 
-                    <!-- REFLECTION -->
+                    <div class="field">
 
-                    <div class="form-group full">
-
-                        <label for="reflection">
-                            💭 Daily Reflection
+                        <label>
+                            😊 Mood
                         </label>
 
-                        <textarea
-                            id="reflection"
-                            name="reflection"
-                            placeholder="What went well today? What could you improve tomorrow?"
-                        ></textarea>
+                        <div class="field-help">
+                            Choose the emoji that best represents today.
+                        </div>
+
+
+                        <div class="mood-options">
+
+
+                            {% for value, emoji in [
+                                (1, '😞'),
+                                (2, '😕'),
+                                (3, '😐'),
+                                (4, '🙂'),
+                                (5, '😄')
+                            ] %}
+
+                            <div class="mood-option">
+
+                                <input
+                                    type="radio"
+                                    id="mood{{ value }}"
+                                    name="mood"
+                                    value="{{ value }}"
+                                    {% if record and record.mood == value %}
+                                    checked
+                                    {% elif not record and value == 3 %}
+                                    checked
+                                    {% endif %}
+                                >
+
+                                <label for="mood{{ value }}">
+                                    {{ emoji }}
+                                </label>
+
+                            </div>
+
+                            {% endfor %}
+
+
+                        </div>
 
                     </div>
 
 
                 </div>
 
+            </section>
 
-                <!-- ACTIONS -->
 
-                <div class="form-actions">
+            <!-- NOTES -->
 
-                    <a
-                        href="/dashboard"
-                        class="btn btn-secondary"
-                    >
-                        Cancel
-                    </a>
+            <section class="section-card">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+                        🧠
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Daily Reflection
+                        </h2>
+
+                        <p>
+                            Add anything important about your day.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="notes">
+                        📝 Notes
+                    </label>
+
+                    <div class="field-help">
+                        What went well? What could you improve tomorrow?
+                    </div>
+
+                    <textarea
+                        id="notes"
+                        name="notes"
+                        placeholder="Write a short reflection about your day..."
+                    >{{ record.notes if record else '' }}</textarea>
+
+                </div>
+
+            </section>
+
+
+            <!-- SUBMIT -->
+
+            <section class="submit-card">
+
+                <div class="submit-content">
+
+                    <div>
+
+                        <h2>
+                            🌱 Ready to record your day?
+                        </h2>
+
+                        <p>
+                            Your check-in will update your analytics,
+                            streaks and intelligent insights.
+                        </p>
+
+                    </div>
 
 
                     <button
                         type="submit"
-                        class="btn btn-primary"
+                        class="submit-button"
                     >
-                        ✅ Save Check-in
+                        ✅ Save Today's Check-in
                     </button>
 
                 </div>
 
+            </section>
 
-            </form>
 
-
-        </div>
-
-
-        <!-- ======================================
-             TRACKING GUIDE
-        ======================================= -->
-
-        <section class="section">
-
-
-            <div class="card">
-
-
-                <div class="section-title">
-
-                    <h2>
-                        💡 Quick Guide
-                    </h2>
-
-                </div>
-
-
-                <div class="three-column">
-
-
-                    <div class="insight">
-
-                        <div class="insight-title">
-                            📚 Study
-                        </div>
-
-                        <div class="insight-text">
-                            Record the total focused
-                            study time for today.
-                        </div>
-
-                    </div>
-
-
-                    <div class="insight">
-
-                        <div class="insight-title">
-                            🏃 Activity
-                        </div>
-
-                        <div class="insight-text">
-                            Include workouts,
-                            walking or other exercise.
-                        </div>
-
-                    </div>
-
-
-                    <div class="insight">
-
-                        <div class="insight-title">
-                            😴 Recovery
-                        </div>
-
-                        <div class="insight-text">
-                            Track sleep and energy
-                            to understand your routine.
-                        </div>
-
-                    </div>
-
-
-                    <div class="insight">
-
-                        <div class="insight-title">
-                            📱 Screen Time
-                        </div>
-
-                        <div class="insight-text">
-                            Enter your approximate
-                            total screen usage.
-                        </div>
-
-                    </div>
-
-
-                    <div class="insight">
-
-                        <div class="insight-title">
-                            😊 Mood
-                        </div>
-
-                        <div class="insight-text">
-                            Rate how you felt overall
-                            from 1 to 10.
-                        </div>
-
-                    </div>
-
-
-                    <div class="insight">
-
-                        <div class="insight-title">
-                            💭 Reflection
-                        </div>
-
-                        <div class="insight-text">
-                            Add a short note about
-                            your day when useful.
-                        </div>
-
-                    </div>
-
-
-                </div>
-
-
-            </div>
-
-
-        </section>
-
-
-        <!-- ======================================
-             QUICK ACTIONS
-        ======================================= -->
-
-        <section class="section">
-
-
-            <div class="card">
-
-
-                <div class="section-title">
-
-                    <h2>
-                        ⚡ Quick Actions
-                    </h2>
-
-                </div>
-
-
-                <div class="nav-links">
-
-
-                    <a
-                        href="/dashboard"
-                        class="btn btn-primary"
-                    >
-                        📊 Dashboard
-                    </a>
-
-
-                    <a
-                        href="/goals"
-                        class="btn btn-secondary"
-                    >
-                        🎯 Goals
-                    </a>
-
-
-                    <a
-                        href="/coach"
-                        class="btn btn-secondary"
-                    >
-                        🤖 Personal Coach
-                    </a>
-
-
-                    <a
-                        href="/records"
-                        class="btn btn-secondary"
-                    >
-                        📋 Records
-                    </a>
-
-
-                </div>
-
-
-            </div>
-
-
-        </section>
+        </form>
 
 
     </main>
 
 
-    <!-- ======================================
-         FOOTER
-    ======================================= -->
-
     <footer class="footer">
 
-        Personal Growth System
+        <strong>
+            🌱 GrowthOS
+        </strong>
 
         <br>
 
-        Track your day • Learn from your data • Grow 🌱
+        Track • Reflect • Analyze • Improve
 
     </footer>
 
@@ -639,35 +1179,26 @@
 </div>
 
 
-<!-- ======================================
-     DEFAULT DATE
-======================================= -->
-
 <script>
 
-    const dateInput =
-        document.getElementById("date");
+    const energy =
+        document.getElementById("energy");
 
-    if (dateInput && !dateInput.value) {
+    const energyValue =
+        document.getElementById("energyValue");
 
-        const today =
-            new Date();
+    if (energy && energyValue) {
 
-        const year =
-            today.getFullYear();
+        energy.addEventListener(
+            "input",
+            function () {
 
-        const month =
-            String(
-                today.getMonth() + 1
-            ).padStart(2, "0");
+                energyValue.textContent =
+                    this.value;
 
-        const day =
-            String(
-                today.getDate()
-            ).padStart(2, "0");
+            }
+        );
 
-        dateInput.value =
-            `${year}-${month}-${day}`;
     }
 
 </script>
@@ -676,3 +1207,5 @@
 </body>
 
 </html>
+```
+

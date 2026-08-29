@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -10,22 +11,712 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Goals | Personal Growth</title>
+    <title>Goals | GrowthOS</title>
 
     <link
         rel="stylesheet"
         href="{{ url_for('static', filename='style.css') }}"
     >
 
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f6f7fb;
+            color: #111827;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+        }
+
+        .goals-page {
+            padding-bottom: 80px;
+        }
+
+        /* HERO */
+
+        .goals-hero {
+            margin-top: 30px;
+            padding: 42px;
+
+            border-radius: 28px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #11152f,
+                    #30265a,
+                    #693f88
+                );
+
+            box-shadow:
+                0 20px 50px
+                rgba(30,25,75,.17);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 9px 14px;
+
+            border-radius: 999px;
+
+            background:
+                rgba(255,255,255,.1);
+
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .8px;
+        }
+
+        .goals-hero h1 {
+            margin: 18px 0 10px;
+
+            font-size: 52px;
+            line-height: 1.08;
+            letter-spacing: -1.5px;
+            font-weight: 900;
+        }
+
+        .goals-hero h1 span {
+            color: #c4b5fd;
+        }
+
+        .goals-hero p {
+            max-width: 720px;
+
+            margin: 0;
+
+            color:
+                rgba(255,255,255,.72);
+
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        /* SUMMARY */
+
+        .section {
+            margin-top: 30px;
+        }
+
+        .section-heading {
+            margin-bottom: 17px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+
+            font-size: 28px;
+            font-weight: 900;
+        }
+
+        .section-heading p {
+            margin: 6px 0 0;
+
+            color: #667085;
+
+            font-size: 15px;
+        }
+
+        .summary-grid {
+            display: grid;
+
+            grid-template-columns:
+                1.3fr
+                repeat(3, 1fr);
+
+            gap: 16px;
+        }
+
+        .summary-card {
+            padding: 25px;
+
+            background: white;
+
+            border:
+                1px solid #e4e7ec;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 8px 28px
+                rgba(15,23,42,.045);
+        }
+
+        .summary-card.primary {
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #171a38,
+                    #30265a
+                );
+
+            border: none;
+        }
+
+        .summary-label {
+            font-size: 12px;
+
+            font-weight: 800;
+
+            letter-spacing: .6px;
+
+            color: #98a2b3;
+        }
+
+        .primary .summary-label {
+            color:
+                rgba(255,255,255,.55);
+        }
+
+        .summary-value {
+            margin-top: 12px;
+
+            font-size: 38px;
+
+            font-weight: 900;
+
+            color: #635bff;
+        }
+
+        .primary .summary-value {
+            color: #c4b5fd;
+        }
+
+        .summary-description {
+            margin-top: 7px;
+
+            color: #667085;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+        .primary .summary-description {
+            color:
+                rgba(255,255,255,.62);
+        }
+
+        /* CREATE GOAL */
+
+        .create-card {
+            padding: 30px;
+
+            background: white;
+
+            border:
+                1px solid #e4e7ec;
+
+            border-radius: 22px;
+
+            box-shadow:
+                0 8px 28px
+                rgba(15,23,42,.045);
+        }
+
+        .create-header {
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 23px;
+        }
+
+        .create-icon {
+            width: 52px;
+            height: 52px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 15px;
+
+            background: #efeeff;
+
+            font-size: 25px;
+        }
+
+        .create-header h2 {
+            margin: 0;
+
+            font-size: 23px;
+
+            font-weight: 900;
+        }
+
+        .create-header p {
+            margin: 5px 0 0;
+
+            color: #667085;
+
+            font-size: 14px;
+        }
+
+        .goal-form-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 16px;
+        }
+
+        .form-field {
+            padding: 19px;
+
+            border:
+                1px solid #eaecf0;
+
+            border-radius: 16px;
+
+            background: #fafbfc;
+        }
+
+        .form-field label {
+            display: block;
+
+            margin-bottom: 9px;
+
+            color: #344054;
+
+            font-size: 14px;
+
+            font-weight: 800;
+        }
+
+        .form-field input,
+        .form-field select {
+            width: 100%;
+
+            min-height: 50px;
+
+            padding: 11px 14px;
+
+            border:
+                1px solid #d0d5dd;
+
+            border-radius: 11px;
+
+            background: white;
+
+            color: #101828;
+
+            font-size: 16px;
+
+            outline: none;
+        }
+
+        .form-field input:focus,
+        .form-field select:focus {
+            border-color: #635bff;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(99,91,255,.1);
+        }
+
+        .create-submit {
+            display: flex;
+
+            justify-content: flex-end;
+
+            margin-top: 18px;
+        }
+
+        .create-button {
+            min-height: 52px;
+
+            padding: 0 24px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #635bff,
+                    #7c3aed
+                );
+
+            color: white;
+
+            cursor: pointer;
+
+            font-size: 15px;
+
+            font-weight: 900;
+        }
+
+        /* GOAL CARDS */
+
+        .goals-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 18px;
+        }
+
+        .goal-card {
+            position: relative;
+
+            padding: 27px;
+
+            background: white;
+
+            border:
+                1px solid #e4e7ec;
+
+            border-radius: 21px;
+
+            box-shadow:
+                0 8px 28px
+                rgba(15,23,42,.045);
+        }
+
+        .goal-card-top {
+            display: flex;
+
+            align-items: flex-start;
+
+            justify-content:
+                space-between;
+
+            gap: 15px;
+        }
+
+        .goal-title-area {
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+        }
+
+        .goal-icon {
+            width: 52px;
+            height: 52px;
+
+            flex-shrink: 0;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 15px;
+
+            background: #efeeff;
+
+            font-size: 24px;
+        }
+
+        .goal-title {
+            font-size: 20px;
+
+            font-weight: 900;
+
+            color: #101828;
+        }
+
+        .goal-period {
+            margin-top: 5px;
+
+            color: #98a2b3;
+
+            font-size: 12px;
+        }
+
+        .goal-status {
+            padding: 8px 11px;
+
+            border-radius: 999px;
+
+            background: #f4f5f7;
+
+            color: #667085;
+
+            font-size: 10px;
+
+            font-weight: 900;
+
+            white-space: nowrap;
+        }
+
+        .goal-progress-row {
+            display: flex;
+
+            align-items: flex-end;
+
+            justify-content:
+                space-between;
+
+            margin-top: 24px;
+        }
+
+        .goal-progress {
+            font-size: 42px;
+
+            font-weight: 900;
+
+            color: #635bff;
+        }
+
+        .goal-progress-label {
+            color: #98a2b3;
+
+            font-size: 12px;
+
+            font-weight: 700;
+        }
+
+        .progress-track {
+            height: 11px;
+
+            margin-top: 12px;
+
+            overflow: hidden;
+
+            border-radius: 999px;
+
+            background: #eef0f4;
+        }
+
+        .progress-fill {
+            width: var(--progress);
+
+            height: 100%;
+
+            border-radius: inherit;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #635bff,
+                    #8b5cf6
+                );
+        }
+
+        .goal-meta {
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            margin-top: 10px;
+
+            color: #98a2b3;
+
+            font-size: 12px;
+        }
+
+        .goal-recommendation {
+            margin-top: 20px;
+
+            padding: 16px;
+
+            border-radius: 13px;
+
+            background: #f8f9fb;
+
+            color: #667085;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+        }
+
+        .goal-recommendation strong {
+            color: #344054;
+        }
+
+        /* EMPTY */
+
+        .empty-card {
+            padding: 50px 30px;
+
+            text-align: center;
+
+            background: white;
+
+            border:
+                1px solid #e4e7ec;
+
+            border-radius: 22px;
+        }
+
+        .empty-icon {
+            font-size: 48px;
+        }
+
+        .empty-card h3 {
+            margin:
+                15px 0 7px;
+
+            font-size: 23px;
+        }
+
+        .empty-card p {
+            margin: 0;
+
+            color: #667085;
+
+            font-size: 15px;
+        }
+
+        /* TIPS */
+
+        .tips-card {
+            padding: 27px;
+
+            border-radius: 21px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #171a38,
+                    #30265a
+                );
+        }
+
+        .tips-card h2 {
+            margin: 0;
+
+            font-size: 23px;
+
+            font-weight: 900;
+        }
+
+        .tips-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 13px;
+
+            margin-top: 20px;
+        }
+
+        .tip {
+            padding: 18px;
+
+            border-radius: 14px;
+
+            background:
+                rgba(255,255,255,.08);
+        }
+
+        .tip-icon {
+            font-size: 24px;
+        }
+
+        .tip h3 {
+            margin:
+                10px 0 6px;
+
+            font-size: 15px;
+        }
+
+        .tip p {
+            margin: 0;
+
+            color:
+                rgba(255,255,255,.58);
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 950px) {
+
+            .summary-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .summary-card.primary {
+                grid-column: 1 / -1;
+            }
+
+            .goal-form-grid {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+            .tips-grid {
+                grid-template-columns:
+                    1fr;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .goals-hero {
+                padding: 30px;
+            }
+
+            .goals-hero h1 {
+                font-size: 40px;
+            }
+
+            .goals-hero p {
+                font-size: 16px;
+            }
+
+            .summary-grid,
+            .goal-form-grid,
+            .goals-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-card.primary {
+                grid-column: auto;
+            }
+
+            .create-card,
+            .goal-card {
+                padding: 21px;
+            }
+
+            .goal-card-top {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
 </head>
+
 
 <body>
 
 <div class="page">
 
-    <!-- ======================================
-         NAVIGATION
-    ======================================= -->
+
+    <!-- NAVIGATION -->
 
     <nav class="navbar">
 
@@ -37,10 +728,9 @@
                     🌱
                 </span>
 
-                Personal Growth
+                GrowthOS
 
             </a>
-
 
             <div class="nav-links">
 
@@ -61,11 +751,11 @@
                 </a>
 
                 <a href="/prediction-history">
-                    ML History
+                    AI Predictions
                 </a>
 
                 <a href="/coach">
-                    Coach
+                    AI Coach
                 </a>
 
             </div>
@@ -75,169 +765,124 @@
     </nav>
 
 
-    <!-- ======================================
-         MAIN
-    ======================================= -->
-
-    <main class="container">
+    <main class="container goals-page">
 
 
-        <!-- HEADER -->
+        <!-- HERO -->
 
-        <div class="page-header">
+        <section class="goals-hero">
+
+            <div class="hero-badge">
+
+                🎯 GOAL COMMAND CENTER
+
+            </div>
+
 
             <h1>
-                🎯 Personal Goals
+
+                Turn intentions into
+                <span>progress.</span>
+
             </h1>
 
+
             <p>
-                Set meaningful targets and track
-                your progress over time.
+
+                Define meaningful targets, track your progress
+                and use your daily activity to stay accountable.
+                GrowthOS turns your goals into measurable actions.
+
             </p>
 
-        </div>
+        </section>
 
 
-        <!-- ======================================
-             ACHIEVEMENT SUMMARY
-        ======================================= -->
+        <!-- SUMMARY -->
 
         <section class="section">
 
-            <div class="achievement-card card">
+            <div class="section-heading">
+
+                <h2>
+                    📊 Goal Overview
+                </h2>
+
+                <p>
+                    Your overall goal performance at a glance.
+                </p>
+
+            </div>
 
 
-                <div class="achievement-score">
-
-                    {{ goal_summary.achievement_score }}%
-
-                </div>
+            <div class="summary-grid">
 
 
-                <div class="achievement-info">
+                <div class="summary-card primary">
 
-                    <h3>
+                    <div class="summary-label">
+                        OVERALL ACHIEVEMENT
+                    </div>
 
-                        {{ goal_summary.score_icon }}
+                    <div class="summary-value">
+                        {{ goal_summary.achievement_score }}%
+                    </div>
 
-                        {{ goal_summary.score_status }}
-
-                    </h3>
-
-
-                    <p>
+                    <div class="summary-description">
 
                         {{ goal_summary.score_message }}
 
-                    </p>
-
-
-                    <p style="margin-top: 8px;">
-
-                        Average progress:
-
-                        <strong>
-                            {{ goal_summary.average_progress }}%
-                        </strong>
-
-                    </p>
-
-                </div>
-
-
-            </div>
-
-        </section>
-
-
-        <!-- ======================================
-             GOAL COUNTS
-        ======================================= -->
-
-        <section class="section">
-
-            <div class="stats-grid">
-
-
-                <div class="stat-card">
-
-                    <div class="stat-top">
-
-                        <div class="stat-icon">
-                            🎯
-                        </div>
-
-                    </div>
-
-                    <div class="stat-value">
-                        {{ goal_summary.total }}
-                    </div>
-
-                    <div class="stat-label">
-                        Total Goals
                     </div>
 
                 </div>
 
 
-                <div class="stat-card">
+                <div class="summary-card">
 
-                    <div class="stat-top">
-
-                        <div class="stat-icon">
-                            🟢
-                        </div>
-
+                    <div class="summary-label">
+                        AVERAGE PROGRESS
                     </div>
 
-                    <div class="stat-value">
-                        {{ goal_summary.excellent }}
+                    <div class="summary-value">
+                        {{ goal_summary.average_progress }}%
                     </div>
 
-                    <div class="stat-label">
-                        Excellent
+                    <div class="summary-description">
+                        Average completion across active goals.
                     </div>
 
                 </div>
 
 
-                <div class="stat-card">
+                <div class="summary-card">
 
-                    <div class="stat-top">
-
-                        <div class="stat-icon">
-                            📈
-                        </div>
-
+                    <div class="summary-label">
+                        ON TRACK
                     </div>
 
-                    <div class="stat-value">
+                    <div class="summary-value">
                         {{ goal_summary.on_track }}
                     </div>
 
-                    <div class="stat-label">
-                        On Track
+                    <div class="summary-description">
+                        Goals currently progressing well.
                     </div>
 
                 </div>
 
 
-                <div class="stat-card">
+                <div class="summary-card">
 
-                    <div class="stat-top">
-
-                        <div class="stat-icon">
-                            🔴
-                        </div>
-
+                    <div class="summary-label">
+                        TOTAL GOALS
                     </div>
 
-                    <div class="stat-value">
-                        {{ goal_summary.behind }}
+                    <div class="summary-value">
+                        {{ goals|length }}
                     </div>
 
-                    <div class="stat-label">
-                        Behind
+                    <div class="summary-description">
+                        Active goals being monitored.
                     </div>
 
                 </div>
@@ -248,40 +893,46 @@
         </section>
 
 
-        <!-- ======================================
-             CREATE GOAL
-        ======================================= -->
+        <!-- CREATE GOAL -->
 
         <section class="section">
 
-            <div class="form-card">
+            <div class="create-card">
 
-                <div class="section-title">
+                <div class="create-header">
 
-                    <h2>
-                        ➕ Create New Goal
-                    </h2>
+                    <div class="create-icon">
+                        ➕
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Create a New Goal
+                        </h2>
+
+                        <p>
+                            Choose a target that you can measure and improve.
+                        </p>
+
+                    </div>
 
                 </div>
 
 
                 <form
                     method="POST"
-                    action="/goals"
+                    action="{{ url_for('goals') }}"
                 >
 
+                    <div class="goal-form-grid">
 
-                    <div class="form-grid">
 
-
-                        <!-- GOAL AREA -->
-
-                        <div class="form-group">
+                        <div class="form-field">
 
                             <label for="goal_type">
-                                Goal Area
+                                🎯 Goal Type
                             </label>
-
 
                             <select
                                 id="goal_type"
@@ -290,15 +941,15 @@
                             >
 
                                 <option value="">
-                                    Select area
+                                    Select a goal
                                 </option>
 
                                 <option value="study">
-                                    📚 Study
+                                    📚 Study Hours
                                 </option>
 
                                 <option value="exercise">
-                                    🏋️ Exercise
+                                    🏃 Exercise
                                 </option>
 
                                 <option value="sleep">
@@ -313,12 +964,8 @@
                                     📖 Reading
                                 </option>
 
-                                <option value="mood">
-                                    😊 Mood
-                                </option>
-
-                                <option value="energy">
-                                    ⚡ Energy
+                                <option value="screen_time">
+                                    📱 Screen Time
                                 </option>
 
                             </select>
@@ -326,36 +973,30 @@
                         </div>
 
 
-                        <!-- TARGET -->
-
-                        <div class="form-group">
+                        <div class="form-field">
 
                             <label for="target_value">
-                                Target Value
+                                🎯 Target Value
                             </label>
-
 
                             <input
                                 type="number"
                                 id="target_value"
                                 name="target_value"
+                                min="0"
                                 step="0.1"
-                                min="0.1"
-                                placeholder="Example: 5"
+                                placeholder="Example: 4"
                                 required
                             >
 
                         </div>
 
 
-                        <!-- PERIOD -->
-
-                        <div class="form-group">
+                        <div class="form-field">
 
                             <label for="period">
-                                Target Period
+                                📅 Goal Period
                             </label>
-
 
                             <select
                                 id="period"
@@ -379,17 +1020,16 @@
                     </div>
 
 
-                    <div class="form-actions">
+                    <div class="create-submit">
 
                         <button
                             type="submit"
-                            class="btn btn-primary"
+                            class="create-button"
                         >
                             🎯 Create Goal
                         </button>
 
                     </div>
-
 
                 </form>
 
@@ -398,17 +1038,19 @@
         </section>
 
 
-        <!-- ======================================
-             EXISTING GOALS
-        ======================================= -->
+        <!-- ACTIVE GOALS -->
 
         <section class="section">
 
-            <div class="section-title">
+            <div class="section-heading">
 
                 <h2>
-                    📋 Your Goals
+                    🎯 Your Active Goals
                 </h2>
+
+                <p>
+                    Keep your targets visible and take small steps every day.
+                </p>
 
             </div>
 
@@ -416,136 +1058,56 @@
             {% if goals %}
 
 
-                <div class="goal-grid">
+            <div class="goals-grid">
 
 
-                    {% for goal in goals %}
+                {% for goal in goals %}
 
 
-                        <div class="goal-card">
+                <article class="goal-card">
 
 
-                            <!-- HEADER -->
-
-                            <div class="goal-header">
+                    <div class="goal-card-top">
 
 
-                                <div class="goal-name">
+                        <div class="goal-title-area">
 
-                                    {{ goal.status_icon }}
 
-                                    {{ goal.goal_type|capitalize }}
+                            <div class="goal-icon">
+
+                                {% if goal.goal_type == 'study' %}
+                                    📚
+                                {% elif goal.goal_type == 'exercise' %}
+                                    🏃
+                                {% elif goal.goal_type == 'sleep' %}
+                                    😴
+                                {% elif goal.goal_type == 'water' %}
+                                    💧
+                                {% elif goal.goal_type == 'reading' %}
+                                    📖
+                                {% elif goal.goal_type == 'screen_time' %}
+                                    📱
+                                {% else %}
+                                    🎯
+                                {% endif %}
+
+                            </div>
+
+
+                            <div>
+
+                                <div class="goal-title">
+
+                                    {{ goal.goal_type|replace('_',' ')|title }}
 
                                 </div>
 
 
-                                <div class="goal-status">
+                                <div class="goal-period">
 
-                                    {{ goal.status }}
+                                    {{ goal.period|title }} goal
 
                                 </div>
-
-
-                            </div>
-
-
-                            <!-- PROGRESS -->
-
-                            <div class="goal-progress">
-
-                                {{ goal.progress }}%
-
-                            </div>
-
-
-                            <div class="progress-bar">
-
-                                <div
-                                    class="progress"
-                                    style="
-                                        width:
-                                        {{ goal.progress }}%;
-                                    "
-                                ></div>
-
-                            </div>
-
-
-                            <!-- VALUES -->
-
-                            <div class="goal-meta">
-
-                                <span>
-
-                                    Current:
-                                    {{ goal.current_value }}
-
-                                </span>
-
-
-                                <span>
-
-                                    Target:
-                                    {{ goal.target_value }}
-
-                                </span>
-
-                            </div>
-
-
-                            <div class="goal-meta">
-
-                                <span>
-
-                                    Period:
-                                    {{ goal.period|capitalize }}
-
-                                </span>
-
-                            </div>
-
-
-                            <!-- RECOMMENDATION -->
-
-                            <div class="goal-recommendation">
-
-                                <strong>
-                                    💡 Recommendation
-                                </strong>
-
-                                <br>
-
-                                {{ goal.recommendation }}
-
-                            </div>
-
-
-                            <!-- DELETE -->
-
-                            <div
-                                style="
-                                    margin-top: 18px;
-                                "
-                            >
-
-                                <form
-                                    method="POST"
-                                    action="/goals/delete/{{ goal.id }}"
-                                    onsubmit="
-                                        return confirm(
-                                            'Delete this goal?'
-                                        );
-                                    "
-                                >
-
-                                    <button
-                                        type="submit"
-                                        class="btn btn-danger"
-                                    >
-                                        🗑 Delete Goal
-                                    </button>
-
-                                </form>
 
                             </div>
 
@@ -553,31 +1115,130 @@
                         </div>
 
 
-                    {% endfor %}
+                        <div class="goal-status">
+
+                            {{ goal.status_icon }}
+
+                            {{ goal.status }}
+
+                        </div>
 
 
-                </div>
+                    </div>
+
+
+                    <div class="goal-progress-row">
+
+                        <div>
+
+                            <div class="goal-progress">
+
+                                {{ goal.progress }}%
+
+                            </div>
+
+                            <div class="goal-progress-label">
+                                completed
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            style="
+                                text-align:right;
+                                font-size:13px;
+                                color:#667085;
+                            "
+                        >
+
+                            Current
+
+                            <strong
+                                style="
+                                    display:block;
+                                    color:#344054;
+                                    font-size:17px;
+                                    margin-top:4px;
+                                "
+                            >
+                                {{ goal.current_value }}
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="progress-track">
+
+                        <div
+                            class="progress-fill"
+                            style="
+                                --progress:
+                                {{ goal.progress }}%;
+                            "
+                        ></div>
+
+                    </div>
+
+
+                    <div class="goal-meta">
+
+                        <span>
+                            Current:
+                            {{ goal.current_value }}
+                        </span>
+
+                        <span>
+                            Target:
+                            {{ goal.target_value }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="goal-recommendation">
+
+                        💡
+                        <strong>
+                            Coach recommendation:
+                        </strong>
+
+                        {{ goal.recommendation }}
+
+                    </div>
+
+
+                </article>
+
+
+                {% endfor %}
+
+
+            </div>
 
 
             {% else %}
 
 
-                <div class="card empty-state">
+            <div class="empty-card">
 
-                    <div class="empty-icon">
-                        🎯
-                    </div>
-
-                    <h3>
-                        No Goals Yet
-                    </h3>
-
-                    <p>
-                        Create your first goal above
-                        to start tracking your progress.
-                    </p>
-
+                <div class="empty-icon">
+                    🎯
                 </div>
+
+                <h3>
+                    No goals yet
+                </h3>
+
+                <p>
+                    Create your first goal above and start turning
+                    your intentions into measurable progress.
+                </p>
+
+            </div>
 
 
             {% endif %}
@@ -585,47 +1246,73 @@
         </section>
 
 
-        <!-- ======================================
-             NAVIGATION
-        ======================================= -->
+        <!-- TIPS -->
 
         <section class="section">
 
-            <div class="card">
+            <div class="tips-card">
 
-                <div class="section-title">
-
-                    <h2>
-                        ⚡ Quick Actions
-                    </h2>
-
-                </div>
+                <h2>
+                    💡 Goal Success Principles
+                </h2>
 
 
-                <div class="nav-links">
-
-                    <a
-                        href="/dashboard"
-                        class="btn btn-primary"
-                    >
-                        📊 Dashboard
-                    </a>
+                <div class="tips-grid">
 
 
-                    <a
-                        href="/daily-checkin"
-                        class="btn btn-secondary"
-                    >
-                        ➕ Daily Check-in
-                    </a>
+                    <div class="tip">
+
+                        <div class="tip-icon">
+                            🎯
+                        </div>
+
+                        <h3>
+                            Keep it measurable
+                        </h3>
+
+                        <p>
+                            Choose targets that can be tracked
+                            with actual numbers.
+                        </p>
+
+                    </div>
 
 
-                    <a
-                        href="/coach"
-                        class="btn btn-secondary"
-                    >
-                        🤖 Personal Coach
-                    </a>
+                    <div class="tip">
+
+                        <div class="tip-icon">
+                            📈
+                        </div>
+
+                        <h3>
+                            Focus on consistency
+                        </h3>
+
+                        <p>
+                            Small improvements repeated regularly
+                            are more powerful than occasional bursts.
+                        </p>
+
+                    </div>
+
+
+                    <div class="tip">
+
+                        <div class="tip-icon">
+                            🤖
+                        </div>
+
+                        <h3>
+                            Use your AI Coach
+                        </h3>
+
+                        <p>
+                            Review your recommendations and adjust
+                            your routine based on your data.
+                        </p>
+
+                    </div>
+
 
                 </div>
 
@@ -637,17 +1324,15 @@
     </main>
 
 
-    <!-- ======================================
-         FOOTER
-    ======================================= -->
-
     <footer class="footer">
 
-        Personal Growth System
+        <strong>
+            🌱 GrowthOS
+        </strong>
 
         <br>
 
-        Set goals • Build habits • Grow 🌱
+        Goals • Progress • Consistency • Growth
 
     </footer>
 
@@ -657,3 +1342,5 @@
 </body>
 
 </html>
+```
+

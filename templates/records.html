@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -10,12 +11,875 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Records | Personal Growth</title>
+    <title>Records | GrowthOS</title>
 
     <link
         rel="stylesheet"
         href="{{ url_for('static', filename='style.css') }}"
     >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f6f7fb;
+            color: #101828;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+        }
+
+        .records-page {
+            padding-bottom: 80px;
+        }
+
+
+        /* =====================================================
+           HERO
+           ===================================================== */
+
+        .records-hero {
+            margin-top: 30px;
+            padding: 44px;
+
+            border-radius: 28px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #11152f,
+                    #30265a,
+                    #693f88
+                );
+
+            box-shadow:
+                0 22px 55px
+                rgba(30,25,75,.18);
+        }
+
+        .records-eyebrow {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            padding:
+                9px
+                14px;
+
+            border-radius: 999px;
+
+            background:
+                rgba(255,255,255,.1);
+
+            color:
+                rgba(255,255,255,.82);
+
+            font-size: 12px;
+
+            font-weight: 900;
+
+            letter-spacing: .8px;
+        }
+
+        .records-eyebrow span {
+            width: 8px;
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: #a78bfa;
+        }
+
+        .records-hero h1 {
+            margin:
+                20px
+                0
+                10px;
+
+            font-size: 54px;
+
+            line-height: 1.05;
+
+            letter-spacing: -2px;
+
+            font-weight: 900;
+        }
+
+        .records-hero h1 span {
+            color: #c4b5fd;
+        }
+
+        .records-hero p {
+            max-width: 760px;
+
+            margin: 0;
+
+            color:
+                rgba(255,255,255,.7);
+
+            font-size: 18px;
+
+            line-height: 1.8;
+        }
+
+
+        /* =====================================================
+           STATS
+           ===================================================== */
+
+        .records-stats {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 16px;
+
+            margin-top: 28px;
+        }
+
+        .record-stat {
+            position: relative;
+
+            overflow: hidden;
+
+            padding: 25px;
+
+            background: white;
+
+            border:
+                1px solid #e4e7ec;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 8px 28px
+                rgba(15,23,42,.045);
+        }
+
+        .record-stat-icon {
+            width: 50px;
+            height: 50px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 14px;
+
+            background: #efeeff;
+
+            font-size: 23px;
+        }
+
+        .record-stat-value {
+            margin-top: 18px;
+
+            color: #101828;
+
+            font-size: 36px;
+
+            font-weight: 900;
+        }
+
+        .record-stat-label {
+            margin-top: 5px;
+
+            color: #667085;
+
+            font-size: 13px;
+
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           TOOLBAR
+           ===================================================== */
+
+        .records-toolbar {
+            display: flex;
+
+            align-items: center;
+
+            justify-content:
+                space-between;
+
+            gap: 15px;
+
+            margin-top: 30px;
+
+            margin-bottom: 16px;
+        }
+
+        .records-toolbar-left {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            flex: 1;
+        }
+
+        .records-search {
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            width: 100%;
+
+            max-width: 370px;
+
+            min-height: 50px;
+
+            padding:
+                0
+                14px;
+
+            background: white;
+
+            border:
+                1px solid #dfe3ea;
+
+            border-radius: 12px;
+        }
+
+        .records-search span {
+            font-size: 18px;
+        }
+
+        .records-search input {
+            width: 100%;
+
+            min-height: 45px;
+
+            border: none;
+
+            outline: none;
+
+            background: transparent;
+
+            color: #101828;
+
+            font-size: 15px;
+        }
+
+        .records-filter {
+            min-height: 50px;
+
+            padding:
+                0
+                13px;
+
+            border:
+                1px solid #dfe3ea;
+
+            border-radius: 12px;
+
+            background: white;
+
+            color: #344054;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            outline: none;
+        }
+
+        .records-filter:focus {
+            border-color: #635bff;
+        }
+
+        .btn {
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-height: 50px;
+
+            padding:
+                0
+                18px;
+
+            border-radius: 12px;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: 900;
+
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background:
+                linear-gradient(
+                    135deg,
+                    #635bff,
+                    #7c3aed
+                );
+
+            color: white;
+
+            border: none;
+        }
+
+        .btn-secondary {
+            background: white;
+
+            color: #344054;
+
+            border:
+                1px solid #dfe3ea;
+        }
+
+
+        /* =====================================================
+           TABLE CARD
+           ===================================================== */
+
+        .records-table-card {
+            overflow: hidden;
+
+            background: white;
+
+            border:
+                1px solid #e4e7ec;
+
+            border-radius: 22px;
+
+            box-shadow:
+                0 10px 32px
+                rgba(15,23,42,.05);
+        }
+
+        .records-table-header {
+            display: flex;
+
+            align-items: center;
+
+            justify-content:
+                space-between;
+
+            gap: 15px;
+
+            padding: 25px 28px;
+
+            border-bottom:
+                1px solid #eaecf0;
+        }
+
+        .records-table-title {
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+        }
+
+        .records-table-icon {
+            width: 48px;
+            height: 48px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 13px;
+
+            background: #efeeff;
+
+            font-size: 22px;
+        }
+
+        .records-table-title h2 {
+            margin: 0;
+
+            font-size: 21px;
+
+            font-weight: 900;
+        }
+
+        .records-table-title p {
+            margin:
+                5px
+                0
+                0;
+
+            color: #98a2b3;
+
+            font-size: 13px;
+        }
+
+        .record-count {
+            padding:
+                8px
+                12px;
+
+            border-radius: 999px;
+
+            background: #f2f4f7;
+
+            color: #667085;
+
+            font-size: 12px;
+
+            font-weight: 900;
+        }
+
+        .records-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .records-table {
+            width: 100%;
+
+            min-width: 1050px;
+
+            border-collapse: collapse;
+        }
+
+        .records-table th {
+            padding:
+                16px
+                18px;
+
+            background: #fafbfc;
+
+            color: #667085;
+
+            border-bottom:
+                1px solid #eaecf0;
+
+            text-align: left;
+
+            font-size: 11px;
+
+            font-weight: 900;
+
+            letter-spacing: .4px;
+
+            white-space: nowrap;
+        }
+
+        .records-table td {
+            padding:
+                19px
+                18px;
+
+            border-bottom:
+                1px solid #f0f1f3;
+
+            color: #344054;
+
+            font-size: 14px;
+
+            white-space: nowrap;
+        }
+
+        .records-table tbody tr {
+            transition:
+                background .15s ease;
+        }
+
+        .records-table tbody tr:hover {
+            background: #fafaff;
+        }
+
+        .records-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .record-date {
+            display: inline-flex;
+
+            align-items: center;
+
+            padding:
+                8px
+                10px;
+
+            border-radius: 9px;
+
+            background: #f4f3ff;
+
+            color: #5146c7;
+
+            font-weight: 900;
+        }
+
+        .metric-value {
+            display: inline-flex;
+
+            align-items: baseline;
+
+            gap: 4px;
+        }
+
+        .metric-number {
+            color: #101828;
+
+            font-size: 16px;
+
+            font-weight: 900;
+        }
+
+        .metric-unit {
+            color: #98a2b3;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           SCORE BADGES
+           ===================================================== */
+
+        .score-badge {
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-width: 55px;
+
+            padding:
+                8px
+                10px;
+
+            border-radius: 999px;
+
+            font-size: 12px;
+
+            font-weight: 900;
+        }
+
+        .score-high {
+            background: #ecfdf3;
+
+            color: #067647;
+        }
+
+        .score-mid {
+            background: #fffaeb;
+
+            color: #b54708;
+        }
+
+        .score-low {
+            background: #fef3f2;
+
+            color: #b42318;
+        }
+
+
+        /* =====================================================
+           REFLECTIONS
+           ===================================================== */
+
+        .reflection-section {
+            margin-top: 30px;
+        }
+
+        .reflection-header {
+            margin-bottom: 17px;
+        }
+
+        .reflection-header h2 {
+            margin: 0;
+
+            font-size: 28px;
+
+            font-weight: 900;
+        }
+
+        .reflection-header p {
+            margin:
+                6px
+                0
+                0;
+
+            color: #667085;
+
+            font-size: 15px;
+        }
+
+        .reflection-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 16px;
+        }
+
+        .reflection-card {
+            padding: 23px;
+
+            background: white;
+
+            border:
+                1px solid #e4e7ec;
+
+            border-radius: 19px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(15,23,42,.04);
+        }
+
+        .reflection-card-header {
+            display: flex;
+
+            align-items: center;
+
+            justify-content:
+                space-between;
+        }
+
+        .reflection-date {
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            color: #344054;
+
+            font-size: 13px;
+
+            font-weight: 900;
+        }
+
+        .reflection-date-icon {
+            width: 38px;
+            height: 38px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 11px;
+
+            background: #efeeff;
+
+            font-size: 18px;
+        }
+
+        .reflection-text {
+            margin-top: 18px;
+
+            color: #667085;
+
+            font-size: 15px;
+
+            line-height: 1.8;
+        }
+
+
+        /* =====================================================
+           EMPTY STATE
+           ===================================================== */
+
+        .records-empty {
+            padding:
+                70px
+                30px;
+
+            text-align: center;
+        }
+
+        .records-empty-icon {
+            width: 75px;
+            height: 75px;
+
+            display: grid;
+
+            place-items: center;
+
+            margin: 0 auto;
+
+            border-radius: 22px;
+
+            background: #efeeff;
+
+            font-size: 34px;
+        }
+
+        .records-empty h2 {
+            margin:
+                20px
+                0
+                8px;
+
+            font-size: 26px;
+
+            font-weight: 900;
+        }
+
+        .records-empty p {
+            max-width: 560px;
+
+            margin:
+                0
+                auto
+                22px;
+
+            color: #667085;
+
+            font-size: 15px;
+
+            line-height: 1.8;
+        }
+
+
+        /* =====================================================
+           QUICK ACTIONS
+           ===================================================== */
+
+        .quick-actions {
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, 1fr);
+
+            gap: 11px;
+
+            margin-top: 24px;
+        }
+
+        .quick-actions .btn {
+            width: 100%;
+        }
+
+
+        /* =====================================================
+           MOBILE
+           ===================================================== */
+
+        @media (max-width: 1050px) {
+
+            .records-stats {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .quick-actions {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 760px) {
+
+            .records-hero {
+                padding: 30px;
+            }
+
+            .records-hero h1 {
+                font-size: 42px;
+            }
+
+            .records-hero p {
+                font-size: 16px;
+            }
+
+            .records-toolbar {
+                align-items: stretch;
+
+                flex-direction: column;
+            }
+
+            .records-toolbar-left {
+                width: 100%;
+
+                flex-direction: column;
+
+                align-items: stretch;
+            }
+
+            .records-search {
+                max-width: none;
+            }
+
+            .records-filter {
+                width: 100%;
+            }
+
+            .records-toolbar .btn {
+                width: 100%;
+            }
+
+            .reflection-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .records-table-header {
+                align-items:
+                    flex-start;
+
+                flex-direction: column;
+            }
+
+        }
+
+
+        @media (max-width: 520px) {
+
+            .records-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .records-hero {
+                padding: 24px;
+
+                border-radius: 21px;
+            }
+
+            .records-hero h1 {
+                font-size: 36px;
+            }
+
+            .records-table-header {
+                padding: 20px;
+            }
+
+            .records-table-title h2 {
+                font-size: 18px;
+            }
+
+            .records-empty {
+                padding:
+                    55px
+                    20px;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
 
 </head>
 
@@ -25,21 +889,24 @@
 <div class="page">
 
 
-    <!-- ======================================
+    <!-- =====================================================
          NAVIGATION
-    ======================================= -->
+         ===================================================== -->
 
     <nav class="navbar">
 
         <div class="navbar-inner">
 
-            <a href="/" class="brand">
+            <a
+                href="/"
+                class="brand"
+            >
 
                 <span class="brand-icon">
                     🌱
                 </span>
 
-                Personal Growth
+                GrowthOS
 
             </a>
 
@@ -63,11 +930,11 @@
                 </a>
 
                 <a href="/prediction-history">
-                    ML History
+                    Predictions
                 </a>
 
                 <a href="/coach">
-                    Coach
+                    AI Coach
                 </a>
 
             </div>
@@ -77,225 +944,303 @@
     </nav>
 
 
-    <!-- ======================================
-         MAIN
-    ======================================= -->
-
-    <main class="container">
+    <main class="container records-page">
 
 
-        <!-- HEADER -->
+        <!-- =====================================================
+             HERO
+             ===================================================== -->
 
-        <div class="page-header">
+        <section class="records-hero">
+
+            <div class="records-eyebrow">
+
+                <span></span>
+
+                YOUR HISTORY
+
+            </div>
+
 
             <h1>
-                📋 Daily Records
+
+                Understand your
+                <span>
+                    journey.
+                </span>
+
             </h1>
 
+
             <p>
-                Review your tracked habits and
-                personal growth history.
+
+                Review your daily habits, discover patterns
+                and see how your consistency has changed
+                over time.
+
             </p>
 
-        </div>
+        </section>
 
 
         {% if activities %}
 
 
-        <!-- ======================================
+        <!-- =====================================================
              SUMMARY
-        ======================================= -->
+             ===================================================== -->
 
-        <section class="section">
-
-            <div class="stats-grid">
+        <section class="records-stats">
 
 
-                <div class="stat-card">
+            <div class="record-stat">
 
-                    <div class="stat-top">
+                <div class="record-stat-icon">
+                    📅
+                </div>
 
-                        <div class="stat-icon">
-                            📅
-                        </div>
+                <div class="record-stat-value">
 
-                    </div>
-
-                    <div class="stat-value">
-                        {{ activities|length }}
-                    </div>
-
-                    <div class="stat-label">
-                        Total Records
-                    </div>
+                    {{ activities|length }}
 
                 </div>
 
-
-                <div class="stat-card">
-
-                    <div class="stat-top">
-
-                        <div class="stat-icon">
-                            📚
-                        </div>
-
-                    </div>
-
-                    <div class="stat-value">
-
-                        {{
-                            "%.1f"|format(
-                                activities
-                                |map(attribute='study_hours')
-                                |map('float')
-                                |sum
-                            )
-                        }}
-
-                    </div>
-
-                    <div class="stat-label">
-                        Total Study Hours
-                    </div>
-
+                <div class="record-stat-label">
+                    TOTAL CHECK-INS
                 </div>
-
-
-                <div class="stat-card">
-
-                    <div class="stat-top">
-
-                        <div class="stat-icon">
-                            🏋️
-                        </div>
-
-                    </div>
-
-                    <div class="stat-value">
-
-                        {{
-                            "%.0f"|format(
-                                activities
-                                |map(attribute='exercise_minutes')
-                                |map('float')
-                                |sum
-                            )
-                        }}
-
-                    </div>
-
-                    <div class="stat-label">
-                        Exercise Minutes
-                    </div>
-
-                </div>
-
-
-                <div class="stat-card">
-
-                    <div class="stat-top">
-
-                        <div class="stat-icon">
-                            😊
-                        </div>
-
-                    </div>
-
-                    <div class="stat-value">
-
-                        {{
-                            "%.1f"|format(
-                                (
-                                    activities
-                                    |map(attribute='mood')
-                                    |map('float')
-                                    |sum
-                                )
-                                /
-                                activities|length
-                            )
-                        }}
-
-                    </div>
-
-                    <div class="stat-label">
-                        Average Mood
-                    </div>
-
-                </div>
-
 
             </div>
+
+
+            <div class="record-stat">
+
+                <div class="record-stat-icon">
+                    📚
+                </div>
+
+                <div class="record-stat-value">
+
+                    {{
+                        "%.1f"|format(
+                            activities
+                            |map(attribute='study_hours')
+                            |map('float')
+                            |sum
+                        )
+                    }}
+
+                </div>
+
+                <div class="record-stat-label">
+                    TOTAL STUDY HOURS
+                </div>
+
+            </div>
+
+
+            <div class="record-stat">
+
+                <div class="record-stat-icon">
+                    🏋️
+                </div>
+
+                <div class="record-stat-value">
+
+                    {{
+                        "%.0f"|format(
+                            activities
+                            |map(attribute='exercise_minutes')
+                            |map('float')
+                            |sum
+                        )
+                    }}
+
+                </div>
+
+                <div class="record-stat-label">
+                    EXERCISE MINUTES
+                </div>
+
+            </div>
+
+
+            <div class="record-stat">
+
+                <div class="record-stat-icon">
+                    😊
+                </div>
+
+                <div class="record-stat-value">
+
+                    {{
+                        "%.1f"|format(
+                            (
+                                activities
+                                |map(attribute='mood')
+                                |map('float')
+                                |sum
+                            )
+                            /
+                            (activities|length)
+                        )
+                    }}
+
+                </div>
+
+                <div class="record-stat-label">
+                    AVERAGE MOOD / 10
+                </div>
+
+            </div>
+
 
         </section>
 
 
-        <!-- ======================================
-             RECORD TABLE
-        ======================================= -->
+        <!-- =====================================================
+             TOOLBAR
+             ===================================================== -->
 
-        <section class="section">
+        <section class="records-toolbar">
 
-            <div class="section-title">
+            <div class="records-toolbar-left">
 
-                <h2>
-                    📊 Activity History
-                </h2>
 
-                <a
-                    href="/daily-checkin"
-                    class="btn btn-primary"
+                <div class="records-search">
+
+                    <span>
+                        🔎
+                    </span>
+
+                    <input
+                        type="search"
+                        id="recordSearch"
+                        placeholder="Search by date..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <select
+                    id="scoreFilter"
+                    class="records-filter"
                 >
-                    ➕ Add Record
-                </a>
+
+                    <option value="all">
+                        All moods
+                    </option>
+
+                    <option value="high">
+                        High mood
+                    </option>
+
+                    <option value="mid">
+                        Medium mood
+                    </option>
+
+                    <option value="low">
+                        Low mood
+                    </option>
+
+                </select>
+
 
             </div>
 
 
-            <div class="table-wrapper">
+            <a
+                href="/daily-checkin"
+                class="btn btn-primary"
+            >
+                ➕ Add Check-in
+            </a>
 
-                <table>
+        </section>
+
+
+        <!-- =====================================================
+             ACTIVITY TABLE
+             ===================================================== -->
+
+        <section class="records-table-card">
+
+
+            <div class="records-table-header">
+
+                <div class="records-table-title">
+
+                    <div class="records-table-icon">
+                        📊
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Activity History
+                        </h2>
+
+                        <p>
+                            Your tracked daily metrics
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="record-count"
+                    id="recordCount"
+                >
+                    {{ activities|length }} records
+                </div>
+
+            </div>
+
+
+            <div class="records-table-wrapper">
+
+                <table class="records-table">
 
                     <thead>
 
                         <tr>
 
                             <th>
-                                Date
+                                DATE
                             </th>
 
                             <th>
-                                📚 Study
+                                📚 STUDY
                             </th>
 
                             <th>
-                                🏋️ Exercise
+                                🏋️ EXERCISE
                             </th>
 
                             <th>
-                                💧 Water
+                                💧 WATER
                             </th>
 
                             <th>
-                                😴 Sleep
+                                😴 SLEEP
                             </th>
 
                             <th>
-                                📱 Screen
+                                📱 SCREEN
                             </th>
 
                             <th>
-                                📖 Reading
+                                📖 READING
                             </th>
 
                             <th>
-                                😊 Mood
+                                😊 MOOD
                             </th>
 
                             <th>
-                                ⚡ Energy
+                                ⚡ ENERGY
                             </th>
 
                         </tr>
@@ -303,68 +1248,188 @@
                     </thead>
 
 
-                    <tbody>
+                    <tbody id="recordsBody">
 
 
                         {% for activity in activities %}
 
+                        <tr
+                            data-date="{{ activity.date }}"
+                            data-mood="{{ activity.mood }}"
+                        >
 
-                        <tr>
 
                             <td>
-                                <strong>
+
+                                <span class="record-date">
+
+                                    📅
                                     {{ activity.date }}
-                                </strong>
+
+                                </span>
+
                             </td>
 
 
                             <td>
-                                {{ activity.study_hours }}
-                                hrs
+
+                                <span class="metric-value">
+
+                                    <span class="metric-number">
+                                        {{ activity.study_hours }}
+                                    </span>
+
+                                    <span class="metric-unit">
+                                        hrs
+                                    </span>
+
+                                </span>
+
                             </td>
 
 
                             <td>
-                                {{ activity.exercise_minutes }}
-                                min
+
+                                <span class="metric-value">
+
+                                    <span class="metric-number">
+                                        {{ activity.exercise_minutes }}
+                                    </span>
+
+                                    <span class="metric-unit">
+                                        min
+                                    </span>
+
+                                </span>
+
                             </td>
 
 
                             <td>
-                                {{ activity.water_glasses }}
-                                💧
+
+                                <span class="metric-value">
+
+                                    <span class="metric-number">
+                                        {{ activity.water_glasses }}
+                                    </span>
+
+                                    <span class="metric-unit">
+                                        glasses
+                                    </span>
+
+                                </span>
+
                             </td>
 
 
                             <td>
-                                {{ activity.sleep_hours }}
-                                hrs
+
+                                <span class="metric-value">
+
+                                    <span class="metric-number">
+                                        {{ activity.sleep_hours }}
+                                    </span>
+
+                                    <span class="metric-unit">
+                                        hrs
+                                    </span>
+
+                                </span>
+
                             </td>
 
 
                             <td>
-                                {{ activity.screen_time_hours }}
-                                hrs
+
+                                <span class="metric-value">
+
+                                    <span class="metric-number">
+                                        {{ activity.screen_time_hours }}
+                                    </span>
+
+                                    <span class="metric-unit">
+                                        hrs
+                                    </span>
+
+                                </span>
+
                             </td>
 
 
                             <td>
-                                {{ activity.reading_minutes }}
-                                min
+
+                                <span class="metric-value">
+
+                                    <span class="metric-number">
+                                        {{ activity.reading_minutes }}
+                                    </span>
+
+                                    <span class="metric-unit">
+                                        min
+                                    </span>
+
+                                </span>
+
                             </td>
 
 
                             <td>
-                                {{ activity.mood }}/10
+
+                                {% set mood_value =
+                                    activity.mood|float
+                                %}
+
+
+                                <span
+                                    class="
+                                        score-badge
+                                        {% if mood_value >= 8 %}
+                                            score-high
+                                        {% elif mood_value >= 5 %}
+                                            score-mid
+                                        {% else %}
+                                            score-low
+                                        {% endif %}
+                                    "
+                                >
+
+                                    😊
+                                    {{ activity.mood }}/10
+
+                                </span>
+
                             </td>
 
 
                             <td>
-                                {{ activity.energy }}/10
+
+                                {% set energy_value =
+                                    activity.energy|float
+                                %}
+
+
+                                <span
+                                    class="
+                                        score-badge
+                                        {% if energy_value >= 8 %}
+                                            score-high
+                                        {% elif energy_value >= 5 %}
+                                            score-mid
+                                        {% else %}
+                                            score-low
+                                        {% endif %}
+                                    "
+                                >
+
+                                    ⚡
+                                    {{ activity.energy }}/10
+
+                                </span>
+
                             </td>
+
 
                         </tr>
-
 
                         {% endfor %}
 
@@ -375,101 +1440,133 @@
 
             </div>
 
+
         </section>
 
 
-        <!-- ======================================
+        <!-- =====================================================
              REFLECTIONS
-        ======================================= -->
+             ===================================================== -->
 
-        <section class="section">
+        {% set reflection_count = 0 %}
 
-            <div class="section-title">
+
+        {% for activity in activities %}
+
+            {% if activity.reflection %}
+
+                {% set reflection_count =
+                    reflection_count + 1
+                %}
+
+            {% endif %}
+
+        {% endfor %}
+
+
+        {% if reflection_count > 0 %}
+
+
+        <section class="reflection-section">
+
+
+            <div class="reflection-header">
 
                 <h2>
                     💭 Daily Reflections
                 </h2>
 
+                <p>
+                    Thoughts captured during your check-ins.
+                </p>
+
             </div>
 
 
-            {% set has_reflections = false %}
+            <div class="reflection-grid">
 
 
-            {% for activity in activities %}
+                {% for activity in activities %}
 
 
-                {% if activity.reflection %}
+                    {% if activity.reflection %}
 
 
-                    {% set has_reflections = true %}
+                    <article class="reflection-card">
 
 
-                    <div class="card" style="margin-bottom: 14px;">
+                        <div class="reflection-card-header">
 
-                        <div class="section-title">
+                            <div class="reflection-date">
 
-                            <h3>
+                                <span class="reflection-date-icon">
+                                    💭
+                                </span>
+
                                 {{ activity.date }}
-                            </h3>
-
-                        </div>
-
-
-                        <div class="insight">
-
-                            <div class="insight-text">
-
-                                {{ activity.reflection }}
 
                             </div>
 
                         </div>
 
-                    </div>
+
+                        <div class="reflection-text">
+
+                            {{ activity.reflection }}
+
+                        </div>
 
 
-                {% endif %}
+                    </article>
 
 
-            {% endfor %}
+                    {% endif %}
+
+
+                {% endfor %}
+
+
+            </div>
 
 
         </section>
 
 
+        {% endif %}
+
+
         {% else %}
 
 
-        <!-- ======================================
+        <!-- =====================================================
              EMPTY STATE
-        ======================================= -->
+             ===================================================== -->
 
-        <section class="section">
+        <section class="records-table-card">
 
-            <div class="card empty-state">
+            <div class="records-empty">
 
-                <div class="empty-icon">
+                <div class="records-empty-icon">
                     📋
                 </div>
 
-                <h3>
-                    No Records Yet
-                </h3>
+                <h2>
+                    Your history starts here
+                </h2>
 
                 <p>
-                    Complete your first daily check-in
-                    to start building your personal
-                    growth history.
-                </p>
 
-                <br>
+                    Complete your first daily check-in and
+                    GrowthOS will start building a picture
+                    of your habits, patterns and progress.
+
+                </p>
 
                 <a
                     href="/daily-checkin"
                     class="btn btn-primary"
                 >
-                    ➕ Start Check-in
+                    📝 Start Your First Check-in
                 </a>
 
             </div>
@@ -480,67 +1577,52 @@
         {% endif %}
 
 
-        <!-- ======================================
+        <!-- =====================================================
              QUICK ACTIONS
-        ======================================= -->
+             ===================================================== -->
 
-        <section class="section">
+        <section>
 
-            <div class="card">
+            <div class="quick-actions">
 
-                <div class="section-title">
-
-                    <h2>
-                        ⚡ Quick Actions
-                    </h2>
-
-                </div>
-
-
-                <div class="nav-links">
+                <a
+                    href="/dashboard"
+                    class="btn btn-primary"
+                >
+                    📊 Dashboard
+                </a>
 
 
-                    <a
-                        href="/dashboard"
-                        class="btn btn-primary"
-                    >
-                        📊 Dashboard
-                    </a>
+                <a
+                    href="/daily-checkin"
+                    class="btn btn-secondary"
+                >
+                    📝 Daily Check-in
+                </a>
 
 
-                    <a
-                        href="/daily-checkin"
-                        class="btn btn-secondary"
-                    >
-                        ➕ Daily Check-in
-                    </a>
+                <a
+                    href="/goals"
+                    class="btn btn-secondary"
+                >
+                    🎯 Goals
+                </a>
 
 
-                    <a
-                        href="/goals"
-                        class="btn btn-secondary"
-                    >
-                        🎯 Goals
-                    </a>
+                <a
+                    href="/prediction-history"
+                    class="btn btn-secondary"
+                >
+                    🔮 Predictions
+                </a>
 
 
-                    <a
-                        href="/coach"
-                        class="btn btn-secondary"
-                    >
-                        🤖 Personal Coach
-                    </a>
-
-
-                    <a
-                        href="/prediction-history"
-                        class="btn btn-secondary"
-                    >
-                        🧠 ML History
-                    </a>
-
-
-                </div>
+                <a
+                    href="/coach"
+                    class="btn btn-secondary"
+                >
+                    🤖 AI Coach
+                </a>
 
             </div>
 
@@ -550,23 +1632,179 @@
     </main>
 
 
-    <!-- ======================================
-         FOOTER
-    ======================================= -->
-
     <footer class="footer">
 
-        Personal Growth System
+        <strong>
+            🌱 GrowthOS
+        </strong>
 
         <br>
 
-        Your history • Your patterns • Your growth 🌱
+        Your history • Your patterns • Your growth
 
     </footer>
 
 
 </div>
 
+
+<!-- =====================================================
+     SEARCH / FILTER
+     ===================================================== -->
+
+<script>
+
+    const searchInput =
+        document.getElementById(
+            "recordSearch"
+        );
+
+    const scoreFilter =
+        document.getElementById(
+            "scoreFilter"
+        );
+
+    const tableBody =
+        document.getElementById(
+            "recordsBody"
+        );
+
+    const recordCount =
+        document.getElementById(
+            "recordCount"
+        );
+
+
+    function filterRecords() {
+
+        if (!tableBody) {
+            return;
+        }
+
+
+        const search =
+            (
+                searchInput?.value || ""
+            )
+            .toLowerCase()
+            .trim();
+
+
+        const filter =
+            scoreFilter?.value || "all";
+
+
+        const rows =
+            Array.from(
+                tableBody.querySelectorAll("tr")
+            );
+
+
+        let visible = 0;
+
+
+        rows.forEach(
+            function(row) {
+
+                const date =
+                    (
+                        row.dataset.date || ""
+                    )
+                    .toLowerCase();
+
+
+                const mood =
+                    parseFloat(
+                        row.dataset.mood || "0"
+                    );
+
+
+                let moodGroup =
+                    "low";
+
+
+                if (mood >= 8) {
+
+                    moodGroup = "high";
+
+                }
+
+                else if (mood >= 5) {
+
+                    moodGroup = "mid";
+
+                }
+
+
+                const matchesSearch =
+                    !search ||
+                    date.includes(search);
+
+
+                const matchesFilter =
+                    filter === "all" ||
+                    filter === moodGroup;
+
+
+                if (
+                    matchesSearch &&
+                    matchesFilter
+                ) {
+
+                    row.style.display = "";
+
+                    visible++;
+
+                }
+
+                else {
+
+                    row.style.display = "none";
+
+                }
+
+            }
+        );
+
+
+        if (recordCount) {
+
+            recordCount.textContent =
+                visible +
+                (
+                    visible === 1
+                        ? " record"
+                        : " records"
+                );
+
+        }
+
+    }
+
+
+    if (searchInput) {
+
+        searchInput.addEventListener(
+            "input",
+            filterRecords
+        );
+
+    }
+
+
+    if (scoreFilter) {
+
+        scoreFilter.addEventListener(
+            "change",
+            filterRecords
+        );
+
+    }
+
+</script>
+
+
 </body>
 
 </html>
+```
