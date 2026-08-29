@@ -39,7 +39,13 @@ DATABASE_URL = os.getenv(
 class PostgreSQLConnection:
 
     def __init__(self, connection):
+
         self.connection = connection
+
+
+    # ======================================
+    # EXECUTE
+    # ======================================
 
     def execute(
         self,
@@ -47,8 +53,8 @@ class PostgreSQLConnection:
         parameters=None
     ):
 
-        # Convert SQLite-style ? placeholders
-        # into PostgreSQL %s placeholders.
+        # Convert SQLite-style placeholders
+        # to PostgreSQL placeholders.
 
         query = query.replace(
             "?",
@@ -74,13 +80,39 @@ class PostgreSQLConnection:
             cursor
         )
 
+
+    # ======================================
+    # CURSOR
+    # ======================================
+
+    # Pandas read_sql_query() needs this.
+
+    def cursor(self):
+
+        return self.connection.cursor()
+
+
+    # ======================================
+    # COMMIT
+    # ======================================
+
     def commit(self):
 
         self.connection.commit()
 
+
+    # ======================================
+    # ROLLBACK
+    # ======================================
+
     def rollback(self):
 
         self.connection.rollback()
+
+
+    # ======================================
+    # CLOSE
+    # ======================================
 
     def close(self):
 
@@ -93,17 +125,35 @@ class PostgreSQLConnection:
 
 class PostgreSQLCursor:
 
-    def __init__(self, cursor):
+    def __init__(
+        self,
+        cursor
+    ):
 
         self.cursor = cursor
+
+
+    # ======================================
+    # FETCH ONE
+    # ======================================
 
     def fetchone(self):
 
         return self.cursor.fetchone()
 
+
+    # ======================================
+    # FETCH ALL
+    # ======================================
+
     def fetchall(self):
 
         return self.cursor.fetchall()
+
+
+    # ======================================
+    # ITERATION
+    # ======================================
 
     def __iter__(self):
 
@@ -111,20 +161,35 @@ class PostgreSQLCursor:
             self.cursor.fetchall()
         )
 
+
+    # ======================================
+    # CLOSE
+    # ======================================
+
     def close(self):
 
         self.cursor.close()
+
+
+    # ======================================
+    # ROW COUNT
+    # ======================================
 
     @property
     def rowcount(self):
 
         return self.cursor.rowcount
 
+
+    # ======================================
+    # LAST ROW ID
+    # ======================================
+
     @property
     def lastrowid(self):
 
-        # PostgreSQL does not provide SQLite's
-        # lastrowid directly.
+        # PostgreSQL does not provide
+        # SQLite's lastrowid directly.
 
         return None
 
@@ -157,7 +222,7 @@ def get_db_connection():
 
 
     # ======================================
-    # SQLITE - LOCAL DEVELOPMENT
+    # SQLITE - LOCAL
     # ======================================
 
     os.makedirs(
@@ -365,7 +430,7 @@ def create_tables():
 
 
     # ======================================
-    # SAVE TABLE CREATION
+    # COMMIT
     # ======================================
 
     connection.commit()
