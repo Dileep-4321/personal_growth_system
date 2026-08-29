@@ -3,6 +3,7 @@ import sqlite3
 
 try:
     import psycopg2
+    import psycopg2.extras
 except ImportError:
     psycopg2 = None
 
@@ -39,9 +40,7 @@ DATABASE_URL = os.getenv(
 class PostgreSQLConnection:
 
     def __init__(self, connection):
-
         self.connection = connection
-
 
     # ======================================
     # EXECUTE
@@ -54,14 +53,26 @@ class PostgreSQLConnection:
     ):
 
         # Convert SQLite-style placeholders
-        # to PostgreSQL placeholders.
+        # ? -> PostgreSQL-style %s
 
         query = query.replace(
             "?",
             "%s"
         )
 
-        cursor = self.connection.cursor()
+        # IMPORTANT:
+        # RealDictCursor makes PostgreSQL rows
+        # behave like dictionaries.
+        #
+        # This allows existing code such as:
+        #
+        # dict(activity)
+        #
+        # to work correctly.
+
+        cursor = self.connection.cursor(
+            cursor_factory=psycopg2.extras.RealDictCursor
+        )
 
         if parameters is None:
 
@@ -80,17 +91,15 @@ class PostgreSQLConnection:
             cursor
         )
 
-
     # ======================================
     # CURSOR
     # ======================================
 
-    # Pandas read_sql_query() needs this.
-
     def cursor(self):
 
-        return self.connection.cursor()
-
+        return self.connection.cursor(
+            cursor_factory=psycopg2.extras.RealDictCursor
+        )
 
     # ======================================
     # COMMIT
@@ -100,7 +109,6 @@ class PostgreSQLConnection:
 
         self.connection.commit()
 
-
     # ======================================
     # ROLLBACK
     # ======================================
@@ -108,7 +116,6 @@ class PostgreSQLConnection:
     def rollback(self):
 
         self.connection.rollback()
-
 
     # ======================================
     # CLOSE
@@ -132,7 +139,6 @@ class PostgreSQLCursor:
 
         self.cursor = cursor
 
-
     # ======================================
     # FETCH ONE
     # ======================================
@@ -141,7 +147,6 @@ class PostgreSQLCursor:
 
         return self.cursor.fetchone()
 
-
     # ======================================
     # FETCH ALL
     # ======================================
@@ -149,7 +154,6 @@ class PostgreSQLCursor:
     def fetchall(self):
 
         return self.cursor.fetchall()
-
 
     # ======================================
     # ITERATION
@@ -161,7 +165,6 @@ class PostgreSQLCursor:
             self.cursor.fetchall()
         )
 
-
     # ======================================
     # CLOSE
     # ======================================
@@ -169,7 +172,6 @@ class PostgreSQLCursor:
     def close(self):
 
         self.cursor.close()
-
 
     # ======================================
     # ROW COUNT
@@ -179,7 +181,6 @@ class PostgreSQLCursor:
     def rowcount(self):
 
         return self.cursor.rowcount
-
 
     # ======================================
     # LAST ROW ID
@@ -220,9 +221,8 @@ def get_db_connection():
             connection
         )
 
-
     # ======================================
-    # SQLITE - LOCAL
+    # SQLITE - LOCAL DEVELOPMENT
     # ======================================
 
     os.makedirs(
@@ -249,193 +249,199 @@ def create_tables():
 
     connection = get_db_connection()
 
+    try:
 
-    # ======================================
-    # DAILY ACTIVITIES
-    # ======================================
+        # ==================================
+        # DAILY ACTIVITIES
+        # ==================================
 
-    if DATABASE_URL:
+        if DATABASE_URL:
 
-        connection.execute(
-            """
-            CREATE TABLE IF NOT EXISTS daily_activities (
+            connection.execute(
+                """
+                CREATE TABLE IF NOT EXISTS daily_activities (
 
-                id SERIAL PRIMARY KEY,
+                    id SERIAL PRIMARY KEY,
 
-                date TEXT NOT NULL,
+                    date TEXT NOT NULL,
 
-                study_hours DOUBLE PRECISION NOT NULL,
+                    study_hours DOUBLE PRECISION NOT NULL,
 
-                exercise_minutes DOUBLE PRECISION NOT NULL,
+                    exercise_minutes DOUBLE PRECISION NOT NULL,
 
-                water_glasses DOUBLE PRECISION NOT NULL,
+                    water_glasses DOUBLE PRECISION NOT NULL,
 
-                sleep_hours DOUBLE PRECISION NOT NULL,
+                    sleep_hours DOUBLE PRECISION NOT NULL,
 
-                screen_time_hours DOUBLE PRECISION NOT NULL,
+                    screen_time_hours DOUBLE PRECISION NOT NULL,
 
-                reading_minutes DOUBLE PRECISION NOT NULL,
+                    reading_minutes DOUBLE PRECISION NOT NULL,
 
-                mood DOUBLE PRECISION NOT NULL,
+                    mood DOUBLE PRECISION NOT NULL,
 
-                energy DOUBLE PRECISION NOT NULL,
+                    energy DOUBLE PRECISION NOT NULL,
 
-                reflection TEXT
+                    reflection TEXT
 
-            )
-            """
-        )
-
-    else:
-
-        connection.execute(
-            """
-            CREATE TABLE IF NOT EXISTS daily_activities (
-
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-
-                date TEXT NOT NULL,
-
-                study_hours REAL NOT NULL,
-
-                exercise_minutes REAL NOT NULL,
-
-                water_glasses REAL NOT NULL,
-
-                sleep_hours REAL NOT NULL,
-
-                screen_time_hours REAL NOT NULL,
-
-                reading_minutes REAL NOT NULL,
-
-                mood REAL NOT NULL,
-
-                energy REAL NOT NULL,
-
-                reflection TEXT
-
-            )
-            """
-        )
-
-
-    # ======================================
-    # ML PREDICTIONS
-    # ======================================
-
-    if DATABASE_URL:
-
-        connection.execute(
-            """
-            CREATE TABLE IF NOT EXISTS ml_predictions (
-
-                id SERIAL PRIMARY KEY,
-
-                activity_id INTEGER,
-
-                prediction_date TEXT NOT NULL,
-
-                predicted_study_hours DOUBLE PRECISION NOT NULL,
-
-                actual_study_hours DOUBLE PRECISION,
-
-                prediction_error DOUBLE PRECISION,
-
-                model_name TEXT,
-
-                FOREIGN KEY (
-                    activity_id
                 )
-                REFERENCES daily_activities(id)
-
+                """
             )
-            """
-        )
 
-    else:
+        else:
 
-        connection.execute(
-            """
-            CREATE TABLE IF NOT EXISTS ml_predictions (
+            connection.execute(
+                """
+                CREATE TABLE IF NOT EXISTS daily_activities (
 
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
 
-                activity_id INTEGER,
+                    date TEXT NOT NULL,
 
-                prediction_date TEXT NOT NULL,
+                    study_hours REAL NOT NULL,
 
-                predicted_study_hours REAL NOT NULL,
+                    exercise_minutes REAL NOT NULL,
 
-                actual_study_hours REAL,
+                    water_glasses REAL NOT NULL,
 
-                prediction_error REAL,
+                    sleep_hours REAL NOT NULL,
 
-                model_name TEXT,
+                    screen_time_hours REAL NOT NULL,
 
-                FOREIGN KEY (
-                    activity_id
+                    reading_minutes REAL NOT NULL,
+
+                    mood REAL NOT NULL,
+
+                    energy REAL NOT NULL,
+
+                    reflection TEXT
+
                 )
-                REFERENCES daily_activities(id)
-
+                """
             )
-            """
-        )
 
+        # ==================================
+        # ML PREDICTIONS
+        # ==================================
 
-    # ======================================
-    # GOALS
-    # ======================================
+        if DATABASE_URL:
 
-    if DATABASE_URL:
+            connection.execute(
+                """
+                CREATE TABLE IF NOT EXISTS ml_predictions (
 
-        connection.execute(
-            """
-            CREATE TABLE IF NOT EXISTS goals (
+                    id SERIAL PRIMARY KEY,
 
-                id SERIAL PRIMARY KEY,
+                    activity_id INTEGER,
 
-                goal_type TEXT NOT NULL,
+                    prediction_date TEXT NOT NULL,
 
-                target_value DOUBLE PRECISION NOT NULL,
+                    predicted_study_hours DOUBLE PRECISION NOT NULL,
 
-                period TEXT NOT NULL,
+                    actual_study_hours DOUBLE PRECISION,
 
-                created_at TIMESTAMP
-                    DEFAULT CURRENT_TIMESTAMP
+                    prediction_error DOUBLE PRECISION,
 
+                    model_name TEXT,
+
+                    FOREIGN KEY (
+                        activity_id
+                    )
+                    REFERENCES daily_activities(id)
+
+                )
+                """
             )
-            """
-        )
 
-    else:
+        else:
 
-        connection.execute(
-            """
-            CREATE TABLE IF NOT EXISTS goals (
+            connection.execute(
+                """
+                CREATE TABLE IF NOT EXISTS ml_predictions (
 
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
 
-                goal_type TEXT NOT NULL,
+                    activity_id INTEGER,
 
-                target_value REAL NOT NULL,
+                    prediction_date TEXT NOT NULL,
 
-                period TEXT NOT NULL,
+                    predicted_study_hours REAL NOT NULL,
 
-                created_at TIMESTAMP
-                    DEFAULT CURRENT_TIMESTAMP
+                    actual_study_hours REAL,
 
+                    prediction_error REAL,
+
+                    model_name TEXT,
+
+                    FOREIGN KEY (
+                        activity_id
+                    )
+                    REFERENCES daily_activities(id)
+
+                )
+                """
             )
-            """
-        )
 
+        # ==================================
+        # GOALS
+        # ==================================
 
-    # ======================================
-    # COMMIT
-    # ======================================
+        if DATABASE_URL:
 
-    connection.commit()
+            connection.execute(
+                """
+                CREATE TABLE IF NOT EXISTS goals (
 
-    connection.close()
+                    id SERIAL PRIMARY KEY,
+
+                    goal_type TEXT NOT NULL,
+
+                    target_value DOUBLE PRECISION NOT NULL,
+
+                    period TEXT NOT NULL,
+
+                    created_at TIMESTAMP
+                        DEFAULT CURRENT_TIMESTAMP
+
+                )
+                """
+            )
+
+        else:
+
+            connection.execute(
+                """
+                CREATE TABLE IF NOT EXISTS goals (
+
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+                    goal_type TEXT NOT NULL,
+
+                    target_value REAL NOT NULL,
+
+                    period TEXT NOT NULL,
+
+                    created_at TIMESTAMP
+                        DEFAULT CURRENT_TIMESTAMP
+
+                )
+                """
+            )
+
+        # ==================================
+        # COMMIT
+        # ==================================
+
+        connection.commit()
+
+    except Exception:
+
+        connection.rollback()
+
+        raise
+
+    finally:
+
+        connection.close()
 
 
 # ==========================================
