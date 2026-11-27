@@ -7,6 +7,7 @@ A full-stack personal analytics, daily habit tracking, goal management, and mach
 ![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-ML-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-PostgreSQL-07405E?style=flat-square&logo=sqlite&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+![CI](https://github.com/Dileep-4321/personal_growth_system/actions/workflows/ci.yml/badge.svg)
 
 ---
 
@@ -29,6 +30,16 @@ Most habit trackers only store raw daily logs without quantifying overall progre
 - **Intelligent Coach (`/coach`):** Generates daily priorities, warnings, recommendations, focus areas, and check-in streak metrics (`current_streak`, `best_streak`, `check_in_days`).
 - **Records & Prediction History (`/records`, `/prediction-history`):** Inspect historical daily activity logs and compare predicted vs. actual study hours with recorded prediction error.
 - **Dual Database Backend (`database/database.py`):** Uses **SQLite** (`database/app.db`) by default for zero-config local execution and automatically switches to **PostgreSQL** (`psycopg2` with `RealDictCursor`) when `DATABASE_URL` is configured (Render deployment ready).
+
+## Screenshots
+
+| GrowthOS Analytics Dashboard | Daily Habit Check-In |
+| :---: | :---: |
+| ![Dashboard](docs/screenshots/01_dashboard.png) | ![Daily Check-In](docs/screenshots/02_daily_checkin.png) |
+
+| Goal Tracking & Evaluation | Intelligent AI Coach |
+| :---: | :---: |
+| ![Goals](docs/screenshots/03_goals.png) | ![AI Coach](docs/screenshots/04_coach.png) |
 
 ## Technology Stack
 
