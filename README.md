@@ -155,6 +155,20 @@ gunicorn app:app --bind 0.0.0.0:5001
 python3 -m unittest discover -s tests -v
 ```
 
+## ML Pipeline & Evaluation Limitations (Honest Assessment)
+
+- **Features (`services/ml_model.py`):** `sleep_hours`, `exercise_minutes`, `screen_time_hours`, `mood`, and `energy` predict target `study_hours`.
+- **Model Selection:** Once at least **10 valid records** exist, `compare_models()` evaluates **Linear Regression**, **Ridge Regression (`alpha=1.0`)**, and **Random Forest Regressor (`n_estimators=100`, `max_depth=4`)** via `KFold(n_splits=min(5, n), shuffle=True, random_state=42)` using MAE and $R^2$, then fits the lowest-MAE model on available data and persists it with `joblib`.
+- **Known Limitations:**
+  - **Small-Sample Variance:** Personal habit logs start with small sample sizes (10–60 days), where $R^2$ and MAE fluctuate noticeably as new habits are recorded.
+  - **Temporal Ordering Caveat:** `KFold(shuffle=True)` evaluates randomized splits rather than strict forward-chaining `TimeSeriesSplit`, which can slightly overestimate accuracy when adjacent days are strongly autocorrelated.
+  - **Scope:** Designed as a personal analytics and applied ML educational project—not a production forecasting system.
+
+## Troubleshooting
+
+- **ML model shows "Not enough data":** Log at least 10 daily check-ins via `/daily-checkin` before K-Fold model selection activates.
+- **PostgreSQL connection error:** Unset `DATABASE_URL` to use local SQLite (`database/app.db`) automatically, or verify your PostgreSQL credentials and network access.
+
 ## Future Enhancements
 
 - Add user authentication and multi-user data isolation.
