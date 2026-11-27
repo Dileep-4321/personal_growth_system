@@ -1,0 +1,2 @@
+# Prevent large Jinja2 HTML templates from skewing GitHub's primary language bar away from Python
+templates/*.html linguist-vendored

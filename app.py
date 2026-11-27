@@ -1,10 +1,11 @@
 
+import os
+
 from flask import Flask, render_template, request, redirect, url_for
 from database.database import (
     create_tables,
     get_db_connection
 )
-create_tables()
 from services.analytics import (
     calculate_averages,
     calculate_growth_scores,
@@ -142,15 +143,15 @@ def daily_checkin():
 
             result = train_model()
 
-            print(
-                "Automatic ML training:",
+            app.logger.info(
+                "Automatic ML training: %s",
                 result
             )
 
         except Exception as error:
 
-            print(
-                "ML training error:",
+            app.logger.warning(
+                "ML training error: %s",
                 error
             )
 
@@ -247,8 +248,8 @@ def daily_checkin():
 
             except Exception as error:
 
-                print(
-                    "Prediction save error:",
+                app.logger.warning(
+                    "Prediction save error: %s",
                     error
                 )
 
@@ -1150,6 +1151,6 @@ def coach():
 if __name__ == "__main__":
 
     app.run(
-        debug=True,
-        port=5001
+        debug=os.getenv("FLASK_DEBUG", "false").lower() == "true",
+        port=int(os.getenv("PORT", "5001"))
     )
