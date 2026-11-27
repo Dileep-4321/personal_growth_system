@@ -54,44 +54,26 @@ def daily_checkin():
 
     if request.method == "POST":
 
-        date = request.form["date"]
-
-        study_hours = request.form["study_hours"]
-
-        exercise_minutes = request.form[
-            "exercise_minutes"
-        ]
-
-        # The form sends water in litres.
-        # Keep the existing database column (water_glasses)
-        # by converting litres to approximately 250 ml glasses.
-        water_liters = request.form[
-            "water_liters"
-        ]
-
-        water_glasses = float(
-            water_liters
-        ) * 4
-
-        sleep_hours = request.form[
-            "sleep_hours"
-        ]
-
-        screen_time_hours = request.form[
-            "screen_time_hours"
-        ]
-
-        reading_minutes = request.form[
-            "reading_minutes"
-        ]
-
-        mood = request.form["mood"]
-
-        energy = request.form["energy"]
-
-        reflection = request.form[
-            "reflection"
-        ]
+        try:
+            date = request.form["date"].strip()
+            study_hours = float(request.form["study_hours"])
+            exercise_minutes = float(request.form["exercise_minutes"])
+            # The form sends water in litres.
+            # Keep the existing database column (water_glasses)
+            # by converting litres to approximately 250 ml glasses.
+            water_liters = float(request.form["water_liters"])
+            water_glasses = water_liters * 4
+            sleep_hours = float(request.form["sleep_hours"])
+            screen_time_hours = float(request.form["screen_time_hours"])
+            reading_minutes = float(request.form["reading_minutes"])
+            mood = float(request.form["mood"])
+            energy = float(request.form["energy"])
+            reflection = request.form.get("reflection", "").strip()
+            if not date:
+                raise ValueError("Date is required")
+        except (KeyError, TypeError, ValueError) as exc:
+            app.logger.warning("Invalid daily check-in submission: %s", exc)
+            return render_template("daily_checkin.html", error="Please provide valid numeric values for all required fields."), 400
 
 
         connection = get_db_connection()
@@ -518,19 +500,15 @@ def goals():
 
     if request.method == "POST":
 
-        goal_type = request.form[
-            "goal_type"
-        ]
-
-        target_value = float(
-            request.form[
-                "target_value"
-            ]
-        )
-
-        period = request.form[
-            "period"
-        ]
+        try:
+            goal_type = request.form["goal_type"].strip()
+            target_value = float(request.form["target_value"])
+            period = request.form["period"].strip()
+            if not goal_type or not period or target_value <= 0:
+                raise ValueError("Invalid goal parameters")
+        except (KeyError, TypeError, ValueError) as exc:
+            app.logger.warning("Invalid goal submission: %s", exc)
+            return redirect(url_for("goals")), 400
 
 
         connection = get_db_connection()
